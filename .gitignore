@@ -1,0 +1,21 @@
+# Personal: settings, logs, catches, screenshots
+config*.json
+macro_log*
+catch_log.csv
+hop_visited.json
+selftest.txt
+diagnostics/
+goal_screenshots/
+calibration_shot.png
+
+# Build output (the app itself is attached to the Releases page)
+FischMacro.exe
+FischMacro_files.zip
+build/
+dist/
+*.spec
+__pycache__/
+
+# Leftovers the app doesn't use
+fisch_overdrive.py
+rods_research.json

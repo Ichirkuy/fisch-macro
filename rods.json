@@ -1,0 +1,4505 @@
+{
+ "generated": "2026-12-20",
+ "source": "fischipedia.org",
+ "mechanics": {
+  "control_bar_size": "Control sets the width of the white reel bar. Control 0 = bar is 30% of the minigame width; each +0.1 Control adds ~10% of width (bar width ~= 30% + Control*100%), max +0.7 = full width (values above are invisible). Negative control shrinks it (lowest reachable ~-0.295 -> ~0.5% width). Rods' Control comes from rod + bait (Snail +0.1) + enchants (Controlled +0.15, Herculean +0.2, Magnitude Might +0.25, Unbreakable/Spooky/Steady Crown +0.1, Steady +0.05; Tryhard/Fractured/Twisted -0.1, Wobbly -0.05, Doomed -0.15). Several rods change Control DURING the minigame (see macro_tags 'control_changes'/'random_control') - a macro should measure bar width live rather than trust the stat.",
+  "resilience": "Resilience (fish base + rod + bait + enchants, /100, min 0.2) controls how often and how far the fish moves: each frame a random 2x-5.1x resilience seconds interval is rolled (avg ~2.15x resilience s between moves); move distance is +-40% of bar scaled by resilience (clamped 0.8-1.2), fish never goes below 3% or above 90% of the track; near left 5% edge it jumps right. Movement duration 1.3-3.5x resilience s. Higher resilience = calmer, slower fish. Stormy weather -15%. Slashes can cancel a movement and stun the fish.",
+  "progress": "Progress +/-12% per second while the fish is inside/outside the bar (base ~6.8s perfect catch, 8s incl. animation). First 1.2s (or until 20% progress) inputs are locked. Time = 1.2 + 6.8/((1+PS/100)(1+TruePS/100)). 'Progress-locked' fish ignore normal Progress Speed; only Forced Progress Speed affects them. Perfect catch = never lost progress (+50% XP, +10 C$) - many rods/enchants reward perfect streaks. Reel input: hold LMB/Space = bar accelerates right, release = accelerates left.",
+  "lure_speed": "Time to bite T = Tbase*(1 - LureSpeed/100); capped at 99 (more has no effect). Each shake subtracts 0.5-1.5 s from the remaining lure time. Lure buff and enchants (Hasty +55, Swift Might +55, Storming up to +75, Swift/Insight +30...) add to it.",
+  "shake": "While luring, a 'Shake' button appears at a random screen position; clicking it (LMB / X / A / tap) moves it elsewhere and subtracts 0.5-1.5 s from lure time, repeat until '!' appears. By default clicking anywhere other than the button CANCELS fishing unless the in-game setting 'Allow Shake Button Misclicking' is enabled (recommend enabling for macros). Steady Rod doubles shake button size and effectiveness; 'all stats' buffs (Buddy Bond Rod, Daybreaker Rod Blazing) also enlarge it. UI navigation: Roblox's built-in UI selection toggle (backslash '\\' on US keyboards, '#' on UK) then Enter is a long-used community method to press the Shake button without aiming; guides still describe it but there is no 2026-dated confirmation it is unpatched in Fisch - treat as 'try it, fall back to pixel/image search clicking'. The wiki itself does not mention UI navigation.",
+  "casting": "Hold LMB (R2 / cast button) to charge the cast meter; release in the green zone for 'PERFECT!!' (grades: Meh.., Fine., Good!, Great!, Amazing!, PERFECT!!). The wiki says grade generally doesn't affect normal fishing, BUT many rods/enchants use it: perfect casts boost Crowbar, Zeus's Thundermaul (+50% start), Tidemourner (stun chance), Astralhook, Hades'/Steampunk meters, Quantum enchant (+10% starting progress), Castbound mastery; Candy Cane-Clobber/Tidemourner start progress and Webweaver venom scale with Cast Power. Steampunk Kinetic Release and Zeus's Electrified state give guaranteed perfect casts.",
+  "enchantments_affecting_minigame": "Control: Controlled +0.15, Herculean +0.2 (+10% PS), Magnitude Might +0.25, Unbreakable +0.1, Steady Crown +0.1, Spooky +0.1/+0.05 affix, Steady +0.05 (+20% PS), Tryhard -0.1 (+30% PS), Fractured -0.1 (+50% PS), Twisted affix -0.1 (+30% PS), Wobbly -0.05, Doomed -0.15. Fish movement: Crested -30% fish speed (affix -15%), Unshakeable affix -15%. Freeze/stun: Cryogenic 20% chance to fully freeze lured fish in first second; Propensity Spirit 15% freeze + interval slashes; Eldritch pulls fish to the control bar. Slashes: Piercing, Chaotic, Spooky, Doomed, etc. Perfect-catch stacking: Momentum (+2%/perfect up to 40%, -4% on fail), Tenacity (+1%/+15%, -3%). Quantum: perfect cast +10% starting progress. Resilience: Mystical +45, Long/Resilient/Magnitude Might +35, Rage/Frightful -20. Lure: Hasty +55, Storming up to +75, Greed -30. Frenzy/Savage/Forgiving/Barbed refer to PULL/input mechanics (spear/harpoon-gun style tools), not the rod bar.",
+  "special_inputs": "Some rods use the 'Special Action Keybind' (Shift / right-click by default, configurable) during the minigame: Black Fairy, Dutchman's Rod, Oppressor (parry), Record Breaker (timed checks); Xorcist uses right-click; Steampunk uses LMB+RMB together; Halibut Harpoon / Poseidon's Lance switch form with Q (avoid). Hold-based charge meters: Acidgrinder, Apollo's Sunshot, Cupid's Bow, Maelstrom, Sand Castle Caster, Snowman Rod, Lemonade Serenade, Santa's Wishkeeper. Tranquility Rod replaces the bar minigame with a 4-lane rhythm game."
+ },
+ "rods": [
+  {
+   "name": "Abaia's Spite",
+   "lure_speed": 110,
+   "luck": 180,
+   "control": 0.35,
+   "resilience": 80,
+   "max_kg": "inf",
+   "how_obtained": "Crafting | 750,000C$ | Level 850 (Skycrest)",
+   "currently_obtainable": true,
+   "macro_notes": "30% chance at minigame start for 'Squall' (+60% progress over 1.5s); 'Chomp' gives +10% progress every 5-8s. Passive only, standard bar controls.",
+   "macro_tags": [
+    "passive_progress"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Abaia%27s_Spite",
+   "passive": "75% chance for Squalled; 25% chance for Abaia's Spite; 25% chance for Abaia's Spite to apply over the current mutation upon Perfect Catching.; Squall: * 30% chance at the start of the mini-game to grant +60% progress over 1.5 seconds.; Chomp: * Every 5-8 seconds, grants +10% Progress. ** Grants +15% Progress during..."
+  },
+  {
+   "name": "Abyssal Specter Rod",
+   "lure_speed": 60,
+   "luck": 125,
+   "control": 0.3,
+   "resilience": 70,
+   "max_kg": "inf",
+   "how_obtained": "Purchasing | 300,000C$ | Level 170 (Atlantis)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Abyssal_Specter_Rod",
+   "passive": "20% Weight Boost; 25% chance for Abyssal"
+  },
+  {
+   "name": "Acidgrinder",
+   "lure_speed": 83,
+   "luck": 185,
+   "control": -0.02,
+   "resilience": 30,
+   "max_kg": "inf",
+   "how_obtained": "Axel (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Charge meter: HOLDING the input raises charge -> up to +35% Progress Speed and +35% Forced Progress Speed; releasing drains it. Conflicts with normal hold/release bar steering: favour long holds while the fish sits right of the bar centre.",
+   "macro_tags": [
+    "hold_charge_meter"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Acidgrinder",
+   "passive": "40% chance for Acidic; When reeling, there is a charge meter. Holding an input will increase the charge, linearly increasing the Progress Speed; Up to +35% Progress Speed, which scales with the charge.; Up to +35% Forced Progress Speed, which scales with the charge.; Releasing the input will decrease the charge,..."
+  },
+  {
+   "name": "Adventurer's Rod",
+   "lure_speed": 60,
+   "luck": 50,
+   "control": 0.0,
+   "resilience": 15,
+   "max_kg": 104,
+   "how_obtained": "Joining Second Sea (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Adventurer%27s_Rod",
+   "passive": "+5% Appraisable Mutation chance"
+  },
+  {
+   "name": "Anchor n' Chain",
+   "lure_speed": -100,
+   "luck": 50,
+   "control": 0.5,
+   "resilience": 100,
+   "max_kg": 5000000,
+   "how_obtained": "Crafting | 5,000C$ | Level 25 (Tidefall)",
+   "currently_obtainable": true,
+   "macro_notes": "-10% Progress Speed.",
+   "macro_tags": [
+    "slow_reel"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Anchor_n%27_Chain",
+   "passive": "10% chance for Rusty; -10% Progress Speed; Every catch, the player gains 2 different fish from the current pool"
+  },
+  {
+   "name": "Ancient Idol Rod",
+   "lure_speed": 80,
+   "luck": 165,
+   "control": 0.3,
+   "resilience": 60,
+   "max_kg": "inf",
+   "how_obtained": "Forgemaster Torin (Skycrest)",
+   "currently_obtainable": true,
+   "macro_notes": "Random minigame STATES every 2-4s: 'Idol's Curse' (3.25s): Control x0.5, fish moves 1.55x faster and PROGRESS GAIN IS REVERSED (keeping fish on the bar loses progress -> macro should move the bar AWAY from the fish). 'Golden Blessing' (3.25s): Control x0.65, 12x progress, fish 0.8x speed. Petrification Bar above the minigame; when full sets Control to 1.0. Needs state detection (bar/state colour changes: purple #a85eff curse, gold #ffd666 blessing).",
+   "macro_tags": [
+    "state_changes",
+    "reverse_progress",
+    "control_changes",
+    "extra_ui_bar"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Ancient_Idol_Rod",
+   "passive": "During the minigame, a Petrification Bar is present above the fishing bar, which can be filled with Petrification.; Every 2-4 seconds, there is a 50% chance to activate one of the following at their respective chances: * Idol's Judgment (50%) * Idol's Curse (25%) * Golden Blessing (25%); The minigame begins with..."
+  },
+  {
+   "name": "Antler Rod",
+   "lure_speed": 25,
+   "luck": 45,
+   "control": 0.02,
+   "resilience": -4,
+   "max_kg": 200,
+   "how_obtained": "Advent Calendar (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Antler_Rod",
+   "passive": "25% chance for Jolly"
+  },
+  {
+   "name": "Apollo's Sunshot",
+   "lure_speed": 80,
+   "luck": 150,
+   "control": 0.1,
+   "resilience": 40,
+   "max_kg": 2000000,
+   "how_obtained": "100% Bestiary | 17,500,000C$ | Level 350 (Apollo's Song of Light)",
+   "currently_obtainable": true,
+   "macro_notes": "Charge Meter above the bar fills while HOLDING input (1.5x by day, 0.5x at night, passive in day). At 100%, pressing input while bar is over the fish = +9% progress, 40% chance to burn (fish slowed 50% for 3s).",
+   "macro_tags": [
+    "hold_charge_meter",
+    "timed_input"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Apollo%27s_Sunshot",
+   "passive": "While fishing, there will be a visible \"Charge Meter\" above the fishing bar:; Holding an input will cause the Charge Meter to accumulate Charge.; Charge accumulates at 1.5× speed and passively during Day.; Charge accumulates at 0.5× speed during Night.; When the Charge Meter reaches 100%, pressing an input while..."
+  },
+  {
+   "name": "Arctic Rod",
+   "lure_speed": 25,
+   "luck": 45,
+   "control": 0.06,
+   "resilience": 15,
+   "max_kg": 7500,
+   "how_obtained": "Purchasing | 25,000C$ (Northern Summit)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Arctic_Rod",
+   "passive": "100% chance for Frozen"
+  },
+  {
+   "name": "Artisan Rod",
+   "lure_speed": 65,
+   "luck": 145,
+   "control": 0.15,
+   "resilience": 40,
+   "max_kg": 150000,
+   "how_obtained": "File:Kaito's Weekly Shop.pngKaito's Weekly Shop | 80,000C$ (Skycrest)",
+   "currently_obtainable": true,
+   "macro_notes": "Interval slashes (every 0.8s, 50% for +2%). Passive only.",
+   "macro_tags": [
+    "slash"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Artisan_Rod",
+   "passive": "25% chance for Kaito's Blessing; Every 0.8 seconds 50% chance to slash for +2% Progress."
+  },
+  {
+   "name": "Astraeus Serenade",
+   "lure_speed": 100,
+   "luck": 300,
+   "control": 0.3,
+   "resilience": 20,
+   "max_kg": "inf",
+   "how_obtained": "Astraeus | 50,000,000C$ | Level 1000 (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "10% chance the progress bar fills INSTANTLY at minigame start (instant catch). Flurry of Stars: +3% per star, 10 stars (+30%). +50% Progress Speed -> very short minigames.",
+   "macro_tags": [
+    "instant_catch_chance",
+    "passive_progress",
+    "fast_reel"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Astraeus_Serenade",
+   "passive": "18% chance for Astraeus; 13% chance for Serene; 11% chance for Celestial; 11% chance for Breezed; 11% chance for Nova; 10% chance to fill the progress bar instantly {{Ref|Progress reducing fish abilities can cause the instant catch to fall short if they activate on the first movement. |note=1}}; +50% Progress..."
+  },
+  {
+   "name": "Astral Rod",
+   "lure_speed": 10,
+   "luck": 30,
+   "control": 0.05,
+   "resilience": 5,
+   "max_kg": 1000,
+   "how_obtained": "Code (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Astral_Rod",
+   "passive": "5% chance for Lunar"
+  },
+  {
+   "name": "Astralhook Rod",
+   "lure_speed": 100,
+   "luck": 200,
+   "control": 0.2,
+   "resilience": 20,
+   "max_kg": "inf",
+   "how_obtained": "Leveling Up | Level 2500 (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Falling stars every 2-4s give +15% progress; +15% Progress Speed. Perfect cast + perfect catch = 10% chance for bonus Stardust fish (macro should aim for perfect casts).",
+   "macro_tags": [
+    "passive_progress",
+    "perfect_cast_bonus",
+    "perfect_catch_bonus"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Astralhook_Rod",
+   "passive": "Every 2-4 seconds Stars fall increasing progress by 15%.; +15% Progress Speed; Every 12 catches spawns pool which lasts 44 seconds and applies Astral at a 63% chance to all players.; Perfect casts followed by perfect catches grant a 10% chance to grant any Fish and apply Stardust.; The following fish are excluded..."
+  },
+  {
+   "name": "Auric Rod",
+   "lure_speed": 45,
+   "luck": 45,
+   "control": 0.05,
+   "resilience": 20,
+   "max_kg": 25000,
+   "how_obtained": "Sunken Chest (Ocean)",
+   "currently_obtainable": true,
+   "macro_notes": "Minigame passives (no control change needed): +10% Progress Speed",
+   "macro_tags": [
+    "progress_speed"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Auric_Rod",
+   "passive": "20% chance for Aurous; 20% chance for Aurelian; 20% chance for Aureate; 20% chance for Aurulent; 20% chance for Aureolin; +10% Progress Speed"
+  },
+  {
+   "name": "Aurora Rod",
+   "lure_speed": 45,
+   "luck": 60,
+   "control": 0.06,
+   "resilience": 16,
+   "max_kg": 6000,
+   "how_obtained": "Purchasing | 70,000C$ (Vertigo)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Aurora_Rod",
+   "passive": "15% chance for Aurora; During Aurora Borealis: * 30% chance for Aurora"
+  },
+  {
+   "name": "Avalanche Rod",
+   "lure_speed": 40,
+   "luck": 68,
+   "control": 0.15,
+   "resilience": 10,
+   "max_kg": 65000,
+   "how_obtained": "Purchasing | 35,000C$ (Frigid Cavern)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Avalanche_Rod",
+   "passive": "25% chance for Sleet"
+  },
+  {
+   "name": "Axe of Rhoads",
+   "lure_speed": 70,
+   "luck": 145,
+   "control": 0.25,
+   "resilience": 65,
+   "max_kg": 20000,
+   "how_obtained": "Fayelie | Level 1000 (Removed) [not currently obtainable]",
+   "currently_obtainable": false,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Axe_of_Rhoads",
+   "passive": "40% chance for Heavenly; 10% chance for Blessed; 5% chance for Chaotic; 5% chance for Shiny; 5% chance for Sparkling"
+  },
+  {
+   "name": "Azure Of Lagoon",
+   "lure_speed": 75,
+   "luck": 145,
+   "control": -0.01,
+   "resilience": 55,
+   "max_kg": 200000,
+   "how_obtained": "85% Bestiary | 80,000C$ (Lost Jungle)",
+   "currently_obtainable": true,
+   "macro_notes": "Movement slashes: 25% for +6%, stuns fish 0.35s.",
+   "macro_tags": [
+    "slash"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Azure_Of_Lagoon",
+   "passive": "85% chance for Glossy; 15% chance for Luminescent; 25% chance per fish movement to slash for +6% progress, stunning the fish for 0.35 seconds"
+  },
+  {
+   "name": "Bat Whisperer Rod",
+   "lure_speed": 86,
+   "luck": 96,
+   "control": 0.15,
+   "resilience": 30,
+   "max_kg": 200000,
+   "how_obtained": "Purchasing | 10,000 Candy (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Minigame passives (no control change needed): +10% Progress Speed",
+   "macro_tags": [
+    "progress_speed"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Bat_Whisperer_Rod",
+   "passive": "+10% Progress Speed; Bats grant the player a random Batty fish from the last pool the player fished in, every 30 seconds; 1 Bat is always present; +1 Bat during Night; +1 Bat for 15 seconds after a catch"
+  },
+  {
+   "name": "Beach Ball Rod",
+   "lure_speed": 75,
+   "luck": 110,
+   "control": 0.05,
+   "resilience": 15,
+   "max_kg": 4000,
+   "how_obtained": "Beach Volleyball Referee (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "A Beach Ball bounces on the CONTROL BAR: +30% progress on serve, each bounce +5% Progress Speed (decays). Keeping the ball bouncing on the bar is a mini-objective; ball is an extra moving object in the minigame that could confuse pixel detection.",
+   "macro_tags": [
+    "extra_objects",
+    "passive_progress"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Beach_Ball_Rod",
+   "passive": "10% chance for Beach Ball; Upon reeling in a fish, a Beach Ball begins bouncing on the control bar:; Grants +30% Progress on initial serve.; Each bounce grants +5% Progress Speed which decays over time."
+  },
+  {
+   "name": "Bellona's Waraxe",
+   "lure_speed": 65,
+   "luck": 150,
+   "control": 0.2,
+   "resilience": 40,
+   "max_kg": 1000000,
+   "how_obtained": "100% Bestiary | 5,000,000C$ | Level 200 (Bellona's Frenzy of War)",
+   "currently_obtainable": true,
+   "macro_notes": "Each cast hooks 2 fish -> TWO SIMULTANEOUS minigames; minigame lasts until no fish remain. Movement slashes 30% for +10%. Macro must handle two bars/fish (detection of multiple minigames).",
+   "macro_tags": [
+    "dual_minigame",
+    "slash"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Bellona%27s_Waraxe",
+   "passive": "20% chance for Bellona's Fury; 30% chance per fish movement to slash for +10% Progress, stunning the fish for 0.35 seconds; Each cast hooks 2 fish, triggering two simultaneous fishing minigames.; The minigame lasts until there are no more fish left to catch."
+  },
+  {
+   "name": "Birthday Candle Rod",
+   "lure_speed": 60,
+   "luck": 105,
+   "control": 0.0,
+   "resilience": 35,
+   "max_kg": 500000,
+   "how_obtained": "Lighting up 11 candles (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Birthday Candle fish drop a cake (+65% progress). Every 3 catches 'burn' mode: every 0.5s burns fish -> RAPID fish movement, +2% progress.",
+   "macro_tags": [
+    "fish_speed_changes",
+    "passive_progress"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Birthday_Candle_Rod",
+   "passive": "26% chance for Birthday Candle; When catching a Birthday Candle fish, drops a \"cake\" granting +65% progress ** When catching Progress Locked fish, the effect instead grants +46% progress over 12 seconds.; Every 3 catches, activates a \"burn\" ability for the minigame * Every 0.5 seconds, \"burns\" the fish, causing..."
+  },
+  {
+   "name": "Black Fairy",
+   "lure_speed": 188,
+   "luck": 288,
+   "control": 0.08,
+   "resilience": 28,
+   "max_kg": "inf",
+   "how_obtained": "Draven | 53,000,000C$ (Underground Music Venue) [not currently obtainable]",
+   "currently_obtainable": false,
+   "macro_notes": "'Soul Judgement' every 5-8s: press the SPECIAL ACTION KEYBIND (Shift / right-click) when the indicator is in the CENTRE -> +55% progress + 4s stun; off-centre hit +10%. Timed-input QTE.",
+   "macro_tags": [
+    "special_action_key",
+    "timed_input"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Black_Fairy",
+   "passive": "+65% Fish Weight; 30% chance for Guiltbound; 25% chance for Otherworldly; 20% chance for Purgatorial; +34% Progress Speed; +16% Forced Progress Speed; Upon reeling in a fish, 45% chance for the fish to release 1&ndash;4 'Souls':; Each 'Soul' grants 25% of the fish's value when caught.; Purgatorial fish are..."
+  },
+  {
+   "name": "Blade Of Glorp",
+   "lure_speed": 100,
+   "luck": 288,
+   "control": 0.05,
+   "resilience": 45,
+   "max_kg": "inf",
+   "how_obtained": "Sophisticated Glorp | Level 888 (Roslit Bay)",
+   "currently_obtainable": true,
+   "macro_notes": "Laser strikes after 2 warning pulses (20% every 2s): fish -30% speed during warning, then -66% Control for 0.3s; if fish stays on bar during strike +10% progress.",
+   "macro_tags": [
+    "control_changes",
+    "temporary_bar_shrink"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Blade_Of_Glorp",
+   "passive": "36% chance for Gleebous; Every 2 seconds, there is a 20% chance for a laser to strike after 2 warning pulses; -30% Fish Movement Speed during Warning Signals; -66% Control for 0.3 seconds; Sets Progress Gain/Loss rate to 0.25% per frame, decaying over 2.5 seconds; If the fish has not left the bar during the 0.3..."
+  },
+  {
+   "name": "Blazebringer Rod",
+   "lure_speed": 80,
+   "luck": 90,
+   "control": 0.15,
+   "resilience": 15,
+   "max_kg": 12000,
+   "how_obtained": "80% Bestiary | 70,000C$ (Roslit Volcano)",
+   "currently_obtainable": true,
+   "macro_notes": "Buffs after 3/5 perfect catches (mutations/luck only).",
+   "macro_tags": [
+    "perfect_catch_bonus"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Blazebringer_Rod",
+   "passive": "+10% Progress Speed; After 3 Perfect Catches, grant the Ablaze effect for 2 Minutes:; 20% chance for Ember; 5% chance for Cracked; +10% Luck; After 5 additional Perfect Catches while Ablaze is active, grant the Ablaze effect for 3 minutes:; 35% chance for Ember; 10% chance for Cracked; 5% chance for Emberflame;..."
+  },
+  {
+   "name": "Bloomspire",
+   "lure_speed": 15,
+   "luck": 0,
+   "control": 0.0,
+   "resilience": 10,
+   "max_kg": 1000,
+   "how_obtained": "Purchasing | 1,250,000C$ (Living Garden)",
+   "currently_obtainable": true,
+   "macro_notes": "Base form; cycle variants freely once unlocked (see Bloomspire variants).",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Bloomspire",
+   "passive": "The player may unlock unique Bloomspire Variants.; Once unlocked, any variant of Bloomspire may be cycled through freely."
+  },
+  {
+   "name": "Bloomspire: Blooming Splendor",
+   "lure_speed": 95,
+   "luck": 200,
+   "control": 0.2,
+   "resilience": 20,
+   "max_kg": 1000000,
+   "how_obtained": "Living Lotus | Level 350 (Living Garden)",
+   "currently_obtainable": true,
+   "macro_notes": "Ramping interval slashes (+1.5% each). Passive.",
+   "macro_tags": [
+    "slash"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Bloomspire:_Blooming_Splendor",
+   "passive": "+25% Fish Weight; 50% chance for Vitalic; 10% chance to slash every 2 seconds for +1.5% Progress, chance increases by 1% every second.; +1 slash every time a slash is triggered."
+  },
+  {
+   "name": "Bloomspire: Slumbering Elegance",
+   "lure_speed": 70,
+   "luck": 175,
+   "control": 0.1,
+   "resilience": 30,
+   "max_kg": 25000,
+   "how_obtained": "Dream Orchid (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Every 4s slash +10% and stun fish 2s; +25% Progress Speed. Passive.",
+   "macro_tags": [
+    "slash"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Bloomspire:_Slumbering_Elegance",
+   "passive": "85% chance for Dreaming; 15% chance for Bliss; Every 4 seconds, slashes the fish and grants +10% of progress, stunning the fish for 2 seconds.; +25% Progress Speed"
+  },
+  {
+   "name": "Bloomspire: Twisted Toxins",
+   "lure_speed": 80,
+   "luck": 125,
+   "control": -0.04,
+   "resilience": -200,
+   "max_kg": 250000,
+   "how_obtained": "Toxic Lotus | Level 150 (Living Garden)",
+   "currently_obtainable": true,
+   "macro_notes": "Movement slashes (25%, +10%, 1s stun) only while fish is inside the bar; slashes add Progress Speed that decays fast when fish leaves the bar -> keep fish centred.",
+   "macro_tags": [
+    "slash"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Bloomspire:_Twisted_Toxins",
+   "passive": "-20% Fish Weight; 10% chance for Poisoned; 40% chance for Tainted; 25% chance per fish movement to slash for +10% Progress, stunning the fish for 1 second.; Only when the fish is inside the fishing bar.; When the fish is slashed by other passive abilities:; Gain Progress Speed equal to 90% of the slash damage; Gain..."
+  },
+  {
+   "name": "Boglin Branch",
+   "lure_speed": 80,
+   "luck": 180,
+   "control": 0.05,
+   "resilience": 20,
+   "max_kg": 550000,
+   "how_obtained": "Youngster Goblin (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Traps drop on the minigame (25% every 2s) lasting 4s that BLOCK the fish from moving past them; 30% to hit fish for +30%. Extra objects in bar area.",
+   "macro_tags": [
+    "extra_objects",
+    "fish_blocked"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Boglin_Branch",
+   "passive": "25% chance for Boglin; Every 2 seconds, there is a 25% chance for a Trap to drop on the minigame:; Trap lasts for 4 seconds, preventing the fish from moving past the Trap.; 30% chance to hit the fish, granting +30% Progress.; 10% chance to receive a bonus Witch's Ingredient from Goblins"
+  },
+  {
+   "name": "Bone Blade",
+   "lure_speed": 100,
+   "luck": 0,
+   "control": -0.2,
+   "resilience": 100,
+   "max_kg": 1000000,
+   "how_obtained": "Silver Scalper | 2,500,000C$ (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Movement slashes 30% for +4%.",
+   "macro_tags": [
+    "slash"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Bone_Blade",
+   "passive": "30% chance per fish movement to slash for +4% progress, stunning the fish for 0.35 seconds."
+  },
+  {
+   "name": "Boreal Rod",
+   "lure_speed": 60,
+   "luck": 50,
+   "control": 0.05,
+   "resilience": 25,
+   "max_kg": 14000,
+   "how_obtained": "Purchasing | 42,000C$ (Boreal Pines)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Boreal_Rod",
+   "passive": "40% chance for Boreal"
+  },
+  {
+   "name": "Breeze Caster",
+   "lure_speed": 40,
+   "luck": 155,
+   "control": 0.35,
+   "resilience": 30,
+   "max_kg": 200000,
+   "how_obtained": "Aero (Skycrest)",
+   "currently_obtainable": true,
+   "macro_notes": "+80% FISHING BAR MOVEMENT SPEED (bar much twitchier -> shorter taps / lower gain), fish drifts towards the bar, and the MINIGAME UI CONSTANTLY SHAKES (pixel detection must tolerate jitter).",
+   "macro_tags": [
+    "bar_speed_changes",
+    "ui_shake"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Breeze_Caster",
+   "passive": "25% chance for Gusty; +80% Fishing Bar Movement Speed; Fish will always drift slowly towards the bar.; Minigame will constantly shake.; Slashes every 14-22 seconds for +1.5% Progress.; Every slash has a 10% chance to stun the fish for 0.4 seconds.; During Windy: * 70% chance for Gusty * Slashes now occur every..."
+  },
+  {
+   "name": "Brick Built Rod",
+   "lure_speed": 15,
+   "luck": 80,
+   "control": 0.1,
+   "resilience": 10,
+   "max_kg": 200,
+   "how_obtained": "Brickford Masterson (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Brick_Built_Rod",
+   "passive": "10% chance for Awesome"
+  },
+  {
+   "name": "Brick Rod",
+   "lure_speed": 0,
+   "luck": 75,
+   "control": 0.35,
+   "resilience": 35,
+   "max_kg": "inf",
+   "how_obtained": "Purchasable | 13,337C$ (Regionless)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Brick_Rod",
+   "passive": "100% chance for Studded"
+  },
+  {
+   "name": "Brine-Infused Rod",
+   "lure_speed": 40,
+   "luck": 50,
+   "control": 0.0,
+   "resilience": 350,
+   "max_kg": 650000,
+   "how_obtained": "Purchasing | 75,000C$ (Brine Pool)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Brine-Infused_Rod",
+   "passive": "50% chance for Brined"
+  },
+  {
+   "name": "Brother's Rod",
+   "lure_speed": 70,
+   "luck": 70,
+   "control": 0.1,
+   "resilience": 10,
+   "max_kg": 3000,
+   "how_obtained": "Luka (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Brother%27s_Rod",
+   "passive": "20% chance to duplicate fish with Brother"
+  },
+  {
+   "name": "Buddy Bond Rod",
+   "lure_speed": 0,
+   "luck": 5,
+   "control": 0.0,
+   "resilience": 0,
+   "max_kg": 300,
+   "how_obtained": "Bob (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "+30% all stats with a friend in server; 'all stats' buffs also ENLARGE THE SHAKE BUTTON.",
+   "macro_tags": [
+    "shake_button_size"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Buddy_Bond_Rod",
+   "passive": "Adds 30% to all stats when playing with a friend."
+  },
+  {
+   "name": "Bunnybloom Caster",
+   "lure_speed": 90,
+   "luck": 150,
+   "control": -0.1,
+   "resilience": 30,
+   "max_kg": 30000,
+   "how_obtained": "Bloom Bunny (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Minigame passives (no control change needed): +50% Progress Speed ; During : * 50% chance for Bunny * +75% Progress Speed",
+   "macro_tags": [
+    "progress_speed"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Bunnybloom_Caster",
+   "passive": "25% chance for Bunny; +50% Progress Speed; During : * 50% chance for Bunny * +75% Progress Speed"
+  },
+  {
+   "name": "Candy Cane Rod",
+   "lure_speed": 10,
+   "luck": 25,
+   "control": 0.01,
+   "resilience": -2,
+   "max_kg": 150,
+   "how_obtained": "Purchasing | 1,500C$ (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Candy_Cane_Rod",
+   "passive": "10% chance for Festive"
+  },
+  {
+   "name": "Candy Cane-Clobber",
+   "lure_speed": 150,
+   "luck": 222,
+   "control": 0.1,
+   "resilience": 30,
+   "max_kg": "inf",
+   "how_obtained": "Purchasing | 20,000 Peppermints (Limited)",
+   "currently_obtainable": true,
+   "macro_notes": "Start progress up to +33% scaling with CAST POWER (aim for perfect casts). Fish kept on bar 4s -> axe slam (+15-32%, 2s stun). After 3 slams axe breaks: Control -0.2 and 4 Fragments appear that must be collected by holding them inside the control bar 1s (+4% each).",
+   "macro_tags": [
+    "cast_power_scaling",
+    "control_changes",
+    "collectibles"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Candy_Cane-Clobber",
+   "passive": "25% chance for Candied; +25% chance for Candied when Perfect Casting; Grants up to +33% Progress at the start of the minigame, scaling with Cast Power.; If the fish stays on the Fishing Bar for 4 Seconds, the Festive Axe will slam the fish:; Stuns the fish for 2 seconds.; Grants +15% &dash; +32% Progress.; Goes on..."
+  },
+  {
+   "name": "Carbon Rod",
+   "lure_speed": 15,
+   "luck": 25,
+   "control": 0.05,
+   "resilience": 10,
+   "max_kg": 600,
+   "how_obtained": "Purchasing | 2,000C$ (Moosewood)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Carbon_Rod",
+   "passive": "Stiff, strong, and easier to handle than other rods out there, however it is slightly shorter."
+  },
+  {
+   "name": "Carrot Rod",
+   "lure_speed": 85,
+   "luck": 125,
+   "control": 0.15,
+   "resilience": 25,
+   "max_kg": 10000,
+   "how_obtained": "100% Bestiary | 45,000C$ (Carrot Garden)",
+   "currently_obtainable": true,
+   "macro_notes": "Minigame passives (no control change needed): +15% Progress Speed",
+   "macro_tags": [
+    "progress_speed"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Carrot_Rod",
+   "passive": "25% chance for Carrot; 10% chance to create a Carrot Pool which lasts 30 seconds:; Fishing inside the pool grants +15% chance for Carrot.; +15% Progress Speed"
+  },
+  {
+   "name": "Castbound",
+   "lure_speed": "inf",
+   "luck": 390,
+   "control": 0.14,
+   "resilience": 32,
+   "max_kg": "inf",
+   "how_obtained": "The Guide | Level 1000 (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Interval slashes every 0.8s (+5%). During a perfect catch Control slowly shrinks to -0.15; if fish ever leaves the bar, slashing is lost and base Control set to -0.15 (+30% Forced Progress Speed). Prioritise never losing the fish.",
+   "macro_tags": [
+    "control_changes",
+    "perfect_catch_bonus",
+    "slash"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Castbound",
+   "passive": "+15% XP from all fish; 50% chance to gain another fish with: * 25% chance for Cosmos * 25% chance for Nebula * 25% chance for Energy * 25% chance for Fury; Every 0.8 seconds, slash for 5% progress ** Interval reduced by 0.1 seconds per slash to a minimum interval of 0.1 seconds ** Slash damage gradually decreases..."
+  },
+  {
+   "name": "Celestial Rod",
+   "lure_speed": 50,
+   "luck": 60,
+   "control": 0.21,
+   "resilience": 25,
+   "max_kg": 350000,
+   "how_obtained": "Crafting | Level 250 (Ancient Archives)",
+   "currently_obtainable": true,
+   "macro_notes": "Mastery enhancement adds +10% starting progress. Otherwise only buff after 15 catches.",
+   "macro_tags": [
+    "passive_progress"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Celestial_Rod",
+   "passive": "Grants the Celestial effect for 2 minutes after 15 fish are caught:; +60% Lure Speed; +100% Luck; 100% chance for Celestial; +50% XP"
+  },
+  {
+   "name": "Cerebra",
+   "lure_speed": 200,
+   "luck": 95,
+   "control": 0.2,
+   "resilience": 50,
+   "max_kg": 50000,
+   "how_obtained": "Nurse May (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "+20% start progress, +22% Progress Speed, movement slashes.",
+   "macro_tags": [
+    "slash",
+    "passive_progress"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Cerebra",
+   "passive": "+22% Fish Weight; 10% Chance for Heartburst; 30% chance per fish movement to slash for 6% Progress, stunning the fish for 0.35 seconds.; Grants +20% Progress at the start of the minigame.; +22% Progress Speed"
+  },
+  {
+   "name": "Cerulean Fang Rod",
+   "lure_speed": 75,
+   "luck": 190,
+   "control": 0.25,
+   "resilience": 35,
+   "max_kg": "inf",
+   "how_obtained": "Purchasing | 800,000C$ | Level 400 (Luminescent Cavern)",
+   "currently_obtainable": true,
+   "macro_notes": "Movement slashes 40% for +8%; +15% Progress Speed.",
+   "macro_tags": [
+    "slash"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Cerulean_Fang_Rod",
+   "passive": "15% chance for Nova; 40% chance per fish movement to slash for 8% progress, stunning the fish for 0.35 seconds.; +15% Progress Speed"
+  },
+  {
+   "name": "Challenger's Rod",
+   "lure_speed": 95,
+   "luck": 190,
+   "control": 0.2,
+   "resilience": 35,
+   "max_kg": 200000,
+   "how_obtained": "Purchasing | 400,000C$ | Level 110 (Challenger's Deep)",
+   "currently_obtainable": true,
+   "macro_notes": "Minigame passives (no control change needed): +25% Progress Speed",
+   "macro_tags": [
+    "progress_speed"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Challenger%27s_Rod",
+   "passive": "35% chance for Chilled; +25% Progress Speed"
+  },
+  {
+   "name": "Champions Rod",
+   "lure_speed": 80,
+   "luck": 130,
+   "control": 0.25,
+   "resilience": 20,
+   "max_kg": 100000,
+   "how_obtained": "Purchasing | 90,000C$ (Atlantis)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Champions_Rod",
+   "passive": "10% chance for Greedy"
+  },
+  {
+   "name": "Chasm-Stalker",
+   "lure_speed": 135,
+   "luck": 278,
+   "control": 0.3,
+   "resilience": 80,
+   "max_kg": "inf",
+   "how_obtained": "100% Obsidian Trench Bestiary | 5,000,000C$ (Obsidian Trench)",
+   "currently_obtainable": true,
+   "macro_notes": "Whirlpools spawn in the minigame (50% every 4s, 2s): fish pulled towards whirlpool; Control reduced up to 0.1 while the bar is on the whirlpool. Own perfect-streak counter -> perfect catches matter.",
+   "macro_tags": [
+    "control_changes",
+    "extra_objects",
+    "perfect_catch_bonus"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Chasm-Stalker",
+   "passive": "35% chance for Myriapodic; 25% chance for Obsidian; Chasm-Stalker has its own Perfect Streak counter, which is displayed next to the normal streak counter while the rod is equipped.; Failing a perfect catch reduces the streak by 15%Snapping a Reel will reset the streak back to 0; Every 4 seconds, 50% chance to..."
+  },
+  {
+   "name": "Cheeto Rod",
+   "lure_speed": 40,
+   "luck": 15,
+   "control": -0.1,
+   "resilience": 5,
+   "max_kg": 500,
+   "how_obtained": "Carbon (Limited)",
+   "currently_obtainable": true,
+   "macro_notes": "25% chance for +6% start progress.",
+   "macro_tags": [
+    "passive_progress"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Cheeto_Rod",
+   "passive": "25% chance to fill the progress bar by 6%"
+  },
+  {
+   "name": "Christmas Tree Rod",
+   "lure_speed": 50,
+   "luck": 75,
+   "control": 0.1,
+   "resilience": 10,
+   "max_kg": "inf",
+   "how_obtained": "Advent Calendar (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Christmas_Tree_Rod",
+   "passive": "25% chance for Merry."
+  },
+  {
+   "name": "Chrysalis",
+   "lure_speed": 100,
+   "luck": 250,
+   "control": 0.1,
+   "resilience": 100,
+   "max_kg": "inf",
+   "how_obtained": "Hex | Level 1000 (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Minigame passives (no control change needed): +33% Progress Speed",
+   "macro_tags": [
+    "progress_speed"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Chrysalis",
+   "passive": "80% chance for Bloom; 20% chance for Flora; +33% Progress Speed; 25% chance at the start of the minigame for an eye to spawn and catch an additional fish with:; 100% chance for Flora; +35% chance for Shiny; +35% chance for Sparkling"
+  },
+  {
+   "name": "Cinder Block Rod",
+   "lure_speed": -50,
+   "luck": 350,
+   "control": 0.7,
+   "resilience": 1000,
+   "max_kg": 100000000000,
+   "how_obtained": "Purchasing | 50,000C$ (Ocean)",
+   "currently_obtainable": true,
+   "macro_notes": "Progress Speed ALWAYS -85% (hidden) -> extremely long minigames; very high control though. Macro timeouts must be generous.",
+   "macro_tags": [
+    "slow_reel"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Cinder_Block_Rod",
+   "passive": "70% chance for Cement; Always sets Progress Speed to -85%."
+  },
+  {
+   "name": "Cinderstring",
+   "lure_speed": 100,
+   "luck": 175,
+   "control": 0.05,
+   "resilience": 80,
+   "max_kg": "inf",
+   "how_obtained": "Rick | Level 1000 (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Perfect-catch streak buff 'Infernal Melody' REDUCES Control (-0.05, then -0.15) and Resilience (-20%/-40%) while boosting progress speed (+30%/+100%). Bar gets smaller after perfect streaks.",
+   "macro_tags": [
+    "control_changes",
+    "perfect_catch_bonus"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Cinderstring",
+   "passive": "+30% Progress Speed; After 2 Perfect Catches, grant Infernal Melody for 60 seconds:; +30% Progress Speed; 60% chance for Scorched; 15% chance for Emberflame; 5% chance for Infernal; +35% Luck; -20% Resilience; -0.05 Control; After 2 additional Perfect Catches while Infernal Melody is active, grant Infernal Melody..."
+  },
+  {
+   "name": "Clickbait Caster",
+   "lure_speed": 50,
+   "luck": 225,
+   "control": 0.25,
+   "resilience": 30,
+   "max_kg": "inf",
+   "how_obtained": "Given to Official Content Creators who promoted the Mariana's Veil update (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Clickbait_Caster",
+   "passive": "Every 3 catches gain another fish."
+  },
+  {
+   "name": "Clover Rod",
+   "lure_speed": 80,
+   "luck": 300,
+   "control": -0.14,
+   "resilience": 3,
+   "max_kg": 10000,
+   "how_obtained": "Code (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Minigame passives (no control change needed): +10% Progress Speed",
+   "macro_tags": [
+    "progress_speed"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Clover_Rod",
+   "passive": "1% chance for Clover; +10% Progress Speed"
+  },
+  {
+   "name": "Cookie Caster",
+   "lure_speed": 25,
+   "luck": 55,
+   "control": 0.1,
+   "resilience": 9,
+   "max_kg": 200,
+   "how_obtained": "Purchasing | 500 Peppermints (Limited)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Cookie_Caster",
+   "passive": "2x chance for Sugar Cookie and Molasses Cookie; 25% chance for Cookie"
+  },
+  {
+   "name": "Coral Rod",
+   "lure_speed": 72,
+   "luck": 74,
+   "control": 0.02,
+   "resilience": 40,
+   "max_kg": 10000,
+   "how_obtained": "50% Bestiary | 30,000C$ (Coral Bastion)",
+   "currently_obtainable": true,
+   "macro_notes": "Minigame passives (no control change needed): +10% Progress Speed",
+   "macro_tags": [
+    "progress_speed"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Coral_Rod",
+   "passive": "50% chance for Coral; +10% Progress Speed"
+  },
+  {
+   "name": "Cornucopia Rod",
+   "lure_speed": 90,
+   "luck": 112.7,
+   "control": 0.05,
+   "resilience": 75,
+   "max_kg": 250000,
+   "how_obtained": "Pilgrim (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Food drops on fish every 2-3s (+10% each). Passive.",
+   "macro_tags": [
+    "passive_progress"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Cornucopia_Rod",
+   "passive": "10% chance for Gravy; Drops a random piece of food on the fish every 2-3 seconds, each granting +10% Progress."
+  },
+  {
+   "name": "Creamsicle Rod",
+   "lure_speed": 75,
+   "luck": 120,
+   "control": 0.05,
+   "resilience": 10,
+   "max_kg": 3000,
+   "how_obtained": "Purchasing | 6,500 Sunshells (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "-35% FISHING BAR FRICTION (bar slides further / overshoots - adjust release timing). Freezes fish on the bar after 8s.",
+   "macro_tags": [
+    "bar_physics_changes",
+    "fish_freeze"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Creamsicle_Rod",
+   "passive": "25% chance for Creamsicle; -35% Fishing Bar Friction; \"Freezes\" fish on the bar after 8 seconds during the minigame:; Fully \"Frozen\" fish have a 100% chance for Creamsicle."
+  },
+  {
+   "name": "Crew Rod",
+   "lure_speed": 80,
+   "luck": 250,
+   "control": -0.1,
+   "resilience": 55,
+   "max_kg": "inf",
+   "how_obtained": "5,000 Crew Reputation | 70,000C$ | Level 500 (Regionless)",
+   "currently_obtainable": true,
+   "macro_notes": "Vs Secret fish: +0.1 Control, +20% PS, +10% Forced PS.",
+   "macro_tags": [
+    "control_changes"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Crew_Rod",
+   "passive": "+20% Progress Speed; +10% Forced Progress Speed; +5% True Progress Speed; While catching a Secret fish: * +0.1 Control * +20% Progress Speed * +10% Forced Progress Speed; 2x chance to reel in Secret fish"
+  },
+  {
+   "name": "Crimsonwrath",
+   "lure_speed": "inf",
+   "luck": 100,
+   "control": -0.1,
+   "resilience": -10,
+   "max_kg": "inf",
+   "how_obtained": "Silver Scalper | 15,000,000C$ (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Movement slashes 70% for +1%, 0.5s stun.",
+   "macro_tags": [
+    "slash"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Crimsonwrath",
+   "passive": "30% chance for Crimsonwrath; 10% chance for Crimson; 10% chance for Wrath; 70% chance per fish movement to slash for +1% progress, stunning the fish for 0.5 seconds."
+  },
+  {
+   "name": "Crowbar",
+   "lure_speed": 85,
+   "luck": 245,
+   "control": 0.15,
+   "resilience": 35,
+   "max_kg": "inf",
+   "how_obtained": "Doug (Roslit Bay)",
+   "currently_obtainable": true,
+   "macro_notes": "Start: crowbar strikes 3 times (+25% total, +40% with PERFECT CAST). +40% Progress Speed.",
+   "macro_tags": [
+    "perfect_cast_bonus",
+    "passive_progress"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Crowbar",
+   "passive": "+40% Progress Speed; 50% chance for Contraband; 10% chance for Counterfeit; A large crowbar strikes the fish 3 times, with the first 2 strikes granting 5% Progress and the last strike granting 15% Progress, totalling 25% Progress.; Perfect Casts increase the Progress gained from each strike by 5%, totalling 40%..."
+  },
+  {
+   "name": "Cryolash",
+   "lure_speed": 60,
+   "luck": 200,
+   "control": -0.05,
+   "resilience": 75,
+   "max_kg": 500000,
+   "how_obtained": "100% Bestiary | 3,500,000C$ | Level 650 (Boreal Pines)",
+   "currently_obtainable": true,
+   "macro_notes": "Icicles every 2-3s +15%. Passive.",
+   "macro_tags": [
+    "passive_progress"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Cryolash",
+   "passive": "40% chance for Frozen; 35% chance for Snowy; 25% chance for Glacial; Every 2-3 seconds icicles fall, granting +15% Progress."
+  },
+  {
+   "name": "Crystalized Rod",
+   "lure_speed": 35,
+   "luck": 90,
+   "control": 0.15,
+   "resilience": 15,
+   "max_kg": 25000,
+   "how_obtained": "Purchasing | 35,000C$ (Overgrowth Caves)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Crystalized_Rod",
+   "passive": "30% chance for Crystalized"
+  },
+  {
+   "name": "Cupid's Bow",
+   "lure_speed": 120,
+   "luck": 125,
+   "control": -0.02,
+   "resilience": -5,
+   "max_kg": "inf",
+   "how_obtained": "Purchasing | 25,000 Chocolates (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Charge Meter: HOLD input to charge at random rate; RELEASE while charge >80% AND fish inside bar = +7% progress. Releasing resets; charge bounces back down after 100%. Timed hold/release that conflicts with steering.",
+   "macro_tags": [
+    "hold_charge_meter",
+    "timed_input"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Cupid%27s_Bow",
+   "passive": "60% chance for Lovestruck; 10% chance for Heartburst; +30% Progress Speed; 20% chance to duplicate caught fish; While fishing, there will be a visible \"Charge Meter\" above the fishing bar:; Holding an input will cause the Charge Meter to accumulate Charge at a random rate.; The Charge will start decreasing if it..."
+  },
+  {
+   "name": "Cupid's Embrace",
+   "lure_speed": 70,
+   "luck": 214,
+   "control": 0.1,
+   "resilience": 14,
+   "max_kg": 225000,
+   "how_obtained": "Crafting | 15,000C$ | Level 100 (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Progress Speed decays -2%/s to 0 during reel (gets slower over time) while Resilience +1.4%/s.",
+   "macro_tags": [
+    "slow_reel"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Cupid%27s_Embrace",
+   "passive": "25% chance for Embraced; Every 1 second:; Lose 2% Progress Speed until 0%.; +1.4% Resilience; When within 25 studs of another Cupid's Embrace, grants the Embraced effect:; +25% Progress Speed; +15% chance for Embraced"
+  },
+  {
+   "name": "Cusk Purger",
+   "lure_speed": 88,
+   "luck": 225,
+   "control": -0.05,
+   "resilience": 25,
+   "max_kg": "inf",
+   "how_obtained": "Crafting | 750,000C$ | Level 400 (The Deep)",
+   "currently_obtainable": true,
+   "macro_notes": "Interval slashes while fish in bar; every 6-12s fish FOLLOWS the bar for 0.9s.",
+   "macro_tags": [
+    "slash",
+    "fish_follow_bar"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Cusk_Purger",
+   "passive": "+15% Fish Weight; 50% chance for Monstrous; 35% chance every 0.45 seconds to slash for 5% progress while the fish is inside the fishing bar; +5% Forced Progress Speed; +35% Progress Speed; Every 6-12 seconds, causes the fish to follow the fishing bar for 0.9 seconds; While catching a Progress Locked Fish, activates..."
+  },
+  {
+   "name": "D.R.E.D.",
+   "lure_speed": 145,
+   "luck": 255,
+   "control": 0.22,
+   "resilience": 35,
+   "max_kg": "inf",
+   "how_obtained": "Dr. Anton (Underground Music Venue) [not currently obtainable]",
+   "currently_obtainable": false,
+   "macro_notes": "'Quantum Entanglement': TWO FISH in one minigame; both on bar = 1.2x progress, only one = 0.6x. Every 4s with both on bar: +10% and locks both 1s; 3 charges -> OVERDRIVE (+30%, lock 3.33s). Detection must handle 2 fish icons.",
+   "macro_tags": [
+    "two_fish",
+    "passive_progress"
+   ],
+   "wiki": "https://fischipedia.org/wiki/D.R.E.D.",
+   "passive": "25% chance for Reality-Torn; 40% chance for Unstable; +30% Progress Speed; 100% chance to duplicate directly caught fish; At the start of the minigame, 30% chance to trigger Anomalous Transmit, granting varying amounts of Progress after a 1 second delay: * Tire: +10% Progress * Fischpanion Cube: +15% Progress *..."
+  },
+  {
+   "name": "Darkheart",
+   "lure_speed": 1000,
+   "luck": 200,
+   "control": -0.1,
+   "resilience": -10,
+   "max_kg": "inf",
+   "how_obtained": "Developer Gift | Level 500 (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Slashes while fish in bar (50%, +7%). 'Dark Heart' stacks: snapping a reel consumes a stack and RESETS progress to 20% instead of failing (a fail is not a fail).",
+   "macro_tags": [
+    "slash",
+    "fail_protection"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Darkheart",
+   "passive": "15% chance for Darkheart; -100% chance for Shiny/Sparkling; While the fish is inside of the fishing bar: * 50% chance per fish movement to slash for +7% progress, stunning the fish for 0.3 seconds.; Upon reeling in a fish, start with 0 'Darkness'.; +25 'Darkness' per slash.; -5 'Darkness' every 2.5 seconds.;..."
+  },
+  {
+   "name": "Dave Rod",
+   "lure_speed": 1000000000000000000000,
+   "luck": -1000000000000000000000,
+   "control": 0.7,
+   "resilience": -1000000000000000000000,
+   "max_kg": 1000000000000000000000,
+   "how_obtained": "Dave | Level 250 (Regionless)",
+   "currently_obtainable": true,
+   "macro_notes": "-51% Forced Progress Speed (very slow reels); always catches a Rock.",
+   "macro_tags": [
+    "slow_reel"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Dave_Rod",
+   "passive": "-51% Forced Progress Speed; 100% chance to reel in Rock; 100% chance to gift the caught fish to players in the server"
+  },
+  {
+   "name": "Daybreaker Rod",
+   "lure_speed": 70,
+   "luck": 125,
+   "control": -0.05,
+   "resilience": 25,
+   "max_kg": "inf",
+   "how_obtained": "50% Bestiary | 750,000C$ | Level 50 (Scoria Reach)",
+   "currently_obtainable": true,
+   "macro_notes": "'Blazing' (hot areas) doubles all stats; 'all stats' buffs also enlarge the shake button.",
+   "macro_tags": [
+    "shake_button_size"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Daybreaker_Rod",
+   "passive": "Grants the Blazing effect while fishing in an area with high temperature, doubling stats and the chance for Solar.; 25% chance for Solar; +15% Progress Speed; During Day: * 50% chance for Solar"
+  },
+  {
+   "name": "Dead Man's Rod",
+   "lure_speed": 100,
+   "luck": 300,
+   "control": 0.1,
+   "resilience": 20,
+   "max_kg": "inf",
+   "how_obtained": "Crafting | 5,000,000C$ | Level 1000 (Ocean)",
+   "currently_obtainable": true,
+   "macro_notes": "Above 50% progress tentacles strike (+40%, 10s CD). Vs Greedy fish sets Control to -0.1. Vs Atlantean fish movement slashes.",
+   "macro_tags": [
+    "passive_progress",
+    "control_changes"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Dead_Man%27s_Rod",
+   "passive": "20% chance for Greedy; 20% chance for Tentacle Surge; 20% chance for Sunken; 20% chance for Wrath; 20% chance for Atlantean; Upon catching a Tentacle Surge fish: Grants a random Legendary, Mythical, Exotic or Secret fish from the player's bestiary.; Upon catching a Wrath fish: Charges Poseidon's Blessing meter by..."
+  },
+  {
+   "name": "Decayed Rod",
+   "lure_speed": 75,
+   "luck": 40,
+   "control": -0.05,
+   "resilience": -5,
+   "max_kg": 1000,
+   "how_obtained": "Purchasing | 2,000C$ (Toxic Grove)",
+   "currently_obtainable": true,
+   "macro_notes": "-5% Progress Speed.",
+   "macro_tags": [
+    "slow_reel"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Decayed_Rod",
+   "passive": "+40% Fish Weight; 50% chance for Decayed; 10% chance for Withered; -5% Progress Speed"
+  },
+  {
+   "name": "Demon-Slayer",
+   "lure_speed": 100,
+   "luck": -50,
+   "control": 0.0,
+   "resilience": 70,
+   "max_kg": "inf",
+   "how_obtained": "Code (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Minigame passives (no control change needed): +50% Progress Speed",
+   "macro_tags": [
+    "progress_speed"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Demon-Slayer",
+   "passive": "+50% Progress Speed"
+  },
+  {
+   "name": "Depthseeker Rod",
+   "lure_speed": 55,
+   "luck": 70,
+   "control": 0.17,
+   "resilience": 25,
+   "max_kg": 70000,
+   "how_obtained": "Purchasing | 40,000C$ (Atlantis)",
+   "currently_obtainable": true,
+   "macro_notes": "Minigame passives (no control change needed): +5% Progress Speed",
+   "macro_tags": [
+    "progress_speed"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Depthseeker_Rod",
+   "passive": "25% chance for Darkened; +5% Progress Speed"
+  },
+  {
+   "name": "Destiny Rod",
+   "lure_speed": 45,
+   "luck": 250,
+   "control": 0.2,
+   "resilience": 10,
+   "max_kg": 177777,
+   "how_obtained": "Caleia | 190,000C$ (Ocean)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Destiny_Rod",
+   "passive": "+10% chance for Shiny; +10% chance for Sparkling; 5% chance for Blessed"
+  },
+  {
+   "name": "Doomsekkar Rod",
+   "lure_speed": 100,
+   "luck": 275,
+   "control": 0.1,
+   "resilience": -666,
+   "max_kg": "inf",
+   "how_obtained": "Doomsekkar (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Plants pumpkin BOMBS on the reel bar area every 0.8s (up to 6) - bombs detonate when the fish moves into them (+8% each); after 6 detonations a +50% slash. Extra objects in minigame.",
+   "macro_tags": [
+    "extra_objects",
+    "passive_progress"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Doomsekkar_Rod",
+   "passive": "10% chance for Doomsekkar; Each detonated bomb during the catch increases the chance for the mutation on the fish to be replaced by Doomsekkar by +8%.; +8% Progress per detonated bomb.; Reduced to +2.8% against Progress Locked fish.; Every 0.8 seconds the rod plants a pumpkin bomb on the reel bar away from the..."
+  },
+  {
+   "name": "Dreambreaker",
+   "lure_speed": 120,
+   "luck": 215,
+   "control": 0.23,
+   "resilience": 66,
+   "max_kg": "inf",
+   "how_obtained": "The Restless One | 5,000,000C$ | Level 750 (Cultist Lair)",
+   "currently_obtainable": true,
+   "macro_notes": "After 40% progress the screen dims and MINIGAME INPUT IS INVERTED (hold = bar goes left, release = right). Macro must flip its control logic once progress >= 40%. Night: -15% Forced PS + rapid slashes.",
+   "macro_tags": [
+    "inverted_controls",
+    "screen_dim"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Dreambreaker",
+   "passive": "+15% Progress Speed; During Day: * -50% Fish Weight * 25% chance for Distraught; During Night: * +50% Fish Weight. * 35% chance for Distraught. * -15% Forced Progress Speed. * 33% chance every 0.25 seconds to slash for 5% Progress, stunning the fish for 0.05 seconds.; After 40% progress, the borders of the player's..."
+  },
+  {
+   "name": "Dusekkar Rod",
+   "lure_speed": 80,
+   "luck": 166,
+   "control": 0.05,
+   "resilience": 80,
+   "max_kg": 700000,
+   "how_obtained": "Purchasing | 25,000 Candy (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Movement slashes 20% for +12%.",
+   "macro_tags": [
+    "slash"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Dusekkar_Rod",
+   "passive": "20% chance for Nightmare; 20% chance per fish movement to slash for +12% progress, stunning the fish for 0.35 seconds.; +25% Progress Speed"
+  },
+  {
+   "name": "Duskwire",
+   "lure_speed": 100,
+   "luck": 175,
+   "control": -0.2,
+   "resilience": 175,
+   "max_kg": -757575,
+   "how_obtained": "Hollow | 1,750,001C$ | Level 275 (Crystal Cove)",
+   "currently_obtainable": true,
+   "macro_notes": "5% chance +75% start progress; +25% PS; extra Progress Speed for Control below -0.15.",
+   "macro_tags": [
+    "passive_progress"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Duskwire",
+   "passive": "5% chance to grant +75% Progress at the start of the minigame; 68% chance for Darkened; 30% chance for Chaotic; 2% chance for Serene; +25% Progress Speed; After a Perfect Catch:; 97% chance for Chaotic; 3% chance for Serene; Gain Progress Speed for Control past the -0.15 hard limit at a 1:150 ratio."
+  },
+  {
+   "name": "Dutchman's Rod",
+   "lure_speed": 100,
+   "luck": 180,
+   "control": 0.1,
+   "resilience": 10,
+   "max_kg": "inf",
+   "how_obtained": "Crafting (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "'Spectral Barrage' activated with SPECIAL ACTION KEYBIND (Shift/right-click) while fishing, launching stored fish: up to +50% progress and keeps fish out of the outer edges.",
+   "macro_tags": [
+    "special_action_key"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Dutchman%27s_Rod",
+   "passive": "20% for Dutchman's Curse; When equipped, Spectral Barrage can have up to 5 fish as ammo; Can only collect fish within 32 studs of the player; Catching a Legendary or higher rarity fish; When the player has one or more fish, the player can activate Spectral Barrage with their Special Action Keybind while fishing,..."
+  },
+  {
+   "name": "Eardrum",
+   "lure_speed": 90,
+   "luck": 125,
+   "control": 0.3,
+   "resilience": 15,
+   "max_kg": 100000,
+   "how_obtained": "Holladay (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Eardrum",
+   "passive": "35% chance for Oak; Every 2 catches gives an additional fish with Oak from the current pool.; 10% chance for the additional fish to be a Log."
+  },
+  {
+   "name": "Egg Rod",
+   "lure_speed": 75,
+   "luck": 75,
+   "control": 0.15,
+   "resilience": 15,
+   "max_kg": 20000,
+   "how_obtained": "Easter Bunny (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Egg_Rod",
+   "passive": "10% chance for Easter"
+  },
+  {
+   "name": "Eidolon Rod",
+   "lure_speed": 100,
+   "luck": 50,
+   "control": 0.25,
+   "resilience": 0,
+   "max_kg": "inf",
+   "how_obtained": "Purchasing | 2,000,000C$ | Level 350 (Cultist Lair)",
+   "currently_obtainable": true,
+   "macro_notes": "After reaching 70% progress: sets progress to 100% (auto-complete) and Control 0.7. Only first 70% matters.",
+   "macro_tags": [
+    "auto_complete"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Eidolon_Rod",
+   "passive": "35% chance for Phantom; +40% Progress Speed; After reaching 70% Progress:; Sets Progress to 100%.; Sets Control to 0.7."
+  },
+  {
+   "name": "Elder Mossripper",
+   "lure_speed": 90,
+   "luck": 215,
+   "control": 0.2,
+   "resilience": 50,
+   "max_kg": "inf",
+   "how_obtained": "Crafting | 2,500,000C$ | Level 350 (Lost Jungle)",
+   "currently_obtainable": true,
+   "macro_notes": "Minigame passives (no control change needed): +30% Progress Speed",
+   "macro_tags": [
+    "progress_speed"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Elder_Mossripper",
+   "passive": "+45% Fish Weight; 20% chance for Shrouded; 15% chance for Mossy; +30% Progress Speed; Every 2 minutes, receive a higher rarity fish with Mossy:; 28% chance for Legendary; 24% chance for Mythical; 21% chance for Exotic; 16% chance for Secret; 11% chance for Apex"
+  },
+  {
+   "name": "Eldritch Rod",
+   "lure_speed": 90,
+   "luck": 230,
+   "control": 0.05,
+   "resilience": 15,
+   "max_kg": "inf",
+   "how_obtained": "Beatrix's Cauldron (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "10% 'Eldritch Curse': Forced PS grows exponentially until fish leaves bar >1s. 'Eldritch Thorns' stuns fish 2-4s. Slashes.",
+   "macro_tags": [
+    "slash",
+    "fish_stun"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Eldritch_Rod",
+   "passive": "40% chance for Eldritch; Every 1 second fish is on the bar, 8% chance to slash, stunning the fish for 0.6 seconds and granting +15% progress.; 10% chance to activate \"Eldritch Curse\" at the start of the minigame * Grants +5% Forced Progress Speed at the start of the minigame * Forced Progress Speed exponentially..."
+  },
+  {
+   "name": "Electric Guitar",
+   "lure_speed": 444,
+   "luck": 244,
+   "control": 0.14,
+   "resilience": 44,
+   "max_kg": 444444444,
+   "how_obtained": "Silver Scalper | 14,444,444C$ (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "16.7% chance +75% start progress.",
+   "macro_tags": [
+    "passive_progress"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Electric_Guitar",
+   "passive": "16.7% chance to grant +75% Progress at the start of the minigame."
+  },
+  {
+   "name": "Ethereal Prism Rod",
+   "lure_speed": 95,
+   "luck": 195,
+   "control": 0.25,
+   "resilience": 40,
+   "max_kg": 250000,
+   "how_obtained": "100% Bestiary | 3,500,000C$ | Level 250 (Calm Zone)",
+   "currently_obtainable": true,
+   "macro_notes": "Minigame passives (no control change needed): +35% Progress Speed",
+   "macro_tags": [
+    "progress_speed"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Ethereal_Prism_Rod",
+   "passive": "50% chance for Prismize; 10% chance for Prism; +35% Progress Speed"
+  },
+  {
+   "name": "Event Horizon Rod",
+   "lure_speed": 10,
+   "luck": 30,
+   "control": 0.05,
+   "resilience": 5,
+   "max_kg": 1000,
+   "how_obtained": "Code (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Event_Horizon_Rod",
+   "passive": "5% chance for Lunar"
+  },
+  {
+   "name": "Evil Pitchfork",
+   "lure_speed": 150,
+   "luck": 120,
+   "control": -0.1,
+   "resilience": -10,
+   "max_kg": "inf",
+   "how_obtained": "Crafting | 1,666,000C$ | Level 666 (Crimson Cavern)",
+   "currently_obtainable": true,
+   "macro_notes": "Movement slashes; +35% PS.",
+   "macro_tags": [
+    "slash"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Evil_Pitchfork",
+   "passive": "25% chance for Siren's Spite; 20% chance for Evil; 25% chance per fish movement to slash for +6% progress, stunning the fish for 0.35 seconds.; +35% Progress Speed; 50% chance to gain 500% of caught fish's base value; 30% chance to lose 500% of caught fish's base value; Upon catching a Siren's Spite fish: 2 &ndash;..."
+  },
+  {
+   "name": "Experimental Rod",
+   "lure_speed": 12.2346,
+   "luck": 123.4567,
+   "control": 0.1234,
+   "resilience": 12.3456,
+   "max_kg": 123.4567,
+   "how_obtained": "Takeover Challenger (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Experimental_Rod",
+   "passive": "Something seems off..."
+  },
+  {
+   "name": "Fabulous Rod",
+   "lure_speed": 100,
+   "luck": 300,
+   "control": 0.0,
+   "resilience": 50,
+   "max_kg": "inf",
+   "how_obtained": "Fabulous Deity | Level 1000 (Calm Zone)",
+   "currently_obtainable": true,
+   "macro_notes": "Interval slashes; every 3 slashes +0.2 Control (BAR GROWS) and +200% Forced PS, fading over 3s -> bar width changes dynamically.",
+   "macro_tags": [
+    "control_changes",
+    "slash"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Fabulous_Rod",
+   "passive": "+25% Fish Weight; 49% chance for Fabulous; Every 0.4 seconds 25% chance to slash for 3% progress.; Every 3 Slashes gain the following:; +0.2 Control; +200% Forced Progress Speed; Effects gradually diminish over a span of 3 seconds."
+  },
+  {
+   "name": "Fallen Rod",
+   "lure_speed": 70,
+   "luck": 95,
+   "control": 0.12,
+   "resilience": 30,
+   "max_kg": 80000,
+   "how_obtained": "Purchasing | 175,000C$ (Tidefall)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Fallen_Rod",
+   "passive": "-25% Fish Weight; When below a Y-Level of -400: * +50% chance for Fallen * +12.5% Fish Weight"
+  },
+  {
+   "name": "Fallen Snowblade",
+   "lure_speed": 75,
+   "luck": 219,
+   "control": 0.39,
+   "resilience": 15,
+   "max_kg": 21512406,
+   "how_obtained": "Sno & Leprechaun Sno | Level 1000 (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "15% chance +75% start progress; seasonal progress speed.",
+   "macro_tags": [
+    "passive_progress"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Fallen_Snowblade",
+   "passive": "15% chance to grant +75% Progress at the start of the minigame.; During : * +75% Progress Speed * 50% chance for Snowy * 50% chance for Frozen; During and : * +50% Progress Speed * 10% chance for Glacial * 20% chance for Snowy * 70% chance for Frozen; During : * +25% Progress Speed * 5% chance for Glacial * 10%..."
+  },
+  {
+   "name": "Fang of the Eclipse",
+   "lure_speed": 80,
+   "luck": 80,
+   "control": 0.15,
+   "resilience": 20,
+   "max_kg": 25000,
+   "how_obtained": "Leveling Up | Level 2000 (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "For 15 min after an Eclipse: -0.35 Control (very small bar), -50 Resilience, +50% PS.",
+   "macro_tags": [
+    "control_changes"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Fang_of_the_Eclipse",
+   "passive": "10% chance for Solarblaze; Grants the Eclipsed effect for 15 minutes after an Eclipse occurs:; +99 Lure Speed; +150 Luck; -0.35 Control; -50 Resilience; +inf Max Kg; +50% Progress Speed; +10% for Umbra; +90% for Solarblaze; 1.2× Fish Weight; 20% chance to duplicate caught Fish; 5% chance to triplicate caught Fish"
+  },
+  {
+   "name": "Fangsplitter",
+   "lure_speed": 222,
+   "luck": 222,
+   "control": 0.22,
+   "resilience": 22,
+   "max_kg": "inf",
+   "how_obtained": "Echo (Underground Music Venue) [not currently obtainable]",
+   "currently_obtainable": false,
+   "macro_notes": "Each Bat (perfect catch +1, fail -3, max 15) SHRINKS control bar by 0.02 (up to -0.3) and adds progress. Bar width depends on perfect streak.",
+   "macro_tags": [
+    "control_changes",
+    "perfect_catch_bonus"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Fangsplitter",
+   "passive": "30% chance for Split; Removes time preference Luck penalty; Perfect Catching a Fish adds 1 Bat.; Failing to Perfect Catch loses 3 Bats.; There is a maximum of 15 Bats.; For every Bat:; Shrinks the Control bar by 0.02; +3% chance for Split; +3% Progress Speed; +2% Forced Progress Speed; +1% starting Progress"
+  },
+  {
+   "name": "Fast Rod",
+   "lure_speed": 70,
+   "luck": 10,
+   "control": 0.05,
+   "resilience": -5,
+   "max_kg": 175,
+   "how_obtained": "Purchasing | 4,000C$ (Moosewood)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Fast_Rod",
+   "passive": "Quick rod that seems to catch fish in a fly! You can tell it’s fast from the racing stripes."
+  },
+  {
+   "name": "Firefly Rod",
+   "lure_speed": 85,
+   "luck": 55,
+   "control": -0.01,
+   "resilience": 25,
+   "max_kg": 175,
+   "how_obtained": "40% Bestiary | 9,500C$ (Castaway Cliffs)",
+   "currently_obtainable": true,
+   "macro_notes": "Minigame passives (no control change needed): During Night: * +15% Progress Speed * 10% chance for Bioluminescent",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Firefly_Rod",
+   "passive": "During Night: * +15% Progress Speed * 10% chance for Bioluminescent"
+  },
+  {
+   "name": "Firework Rod",
+   "lure_speed": 35,
+   "luck": 45,
+   "control": 0.15,
+   "resilience": 15,
+   "max_kg": 25000,
+   "how_obtained": "Dr Glimmerfin (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Minigame passives (no control change needed): While catching an Eternal Frostwhale: * +20% Progress Speed",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Firework_Rod",
+   "passive": "15% chance for Firework; While catching an Eternal Frostwhale: * +20% Progress Speed; +0.2% Eternal Frostwhale encounter rate"
+  },
+  {
+   "name": "Fischer's Rod",
+   "lure_speed": 10,
+   "luck": 10,
+   "control": 0.05,
+   "resilience": 5,
+   "max_kg": 100,
+   "how_obtained": "Starter Pack | 99 (Limited)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Fischer%27s_Rod",
+   "passive": "A fischer's starter rod to get started with Fisching! What else would you do with this?.."
+  },
+  {
+   "name": "Fischmas Rod",
+   "lure_speed": 10,
+   "luck": 45,
+   "control": 0.05,
+   "resilience": 15,
+   "max_kg": 2200,
+   "how_obtained": "XMAS Pack | 799 (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Fischmas_Rod",
+   "passive": "A festive fishing rod wrapped in holiday cheer, perfect for reeling in seasonal treasures."
+  },
+  {
+   "name": "Fish Photographer",
+   "lure_speed": 70,
+   "luck": 250,
+   "control": 0.3,
+   "resilience": 40,
+   "max_kg": "inf",
+   "how_obtained": "Given to Official Content Creators who promoted the Cursed Seas update (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Fish_Photographer",
+   "passive": "Every 3 catches gain another fish."
+  },
+  {
+   "name": "Fixer's Rod",
+   "lure_speed": 60,
+   "luck": 60,
+   "control": 0.3,
+   "resilience": 10,
+   "max_kg": 5000,
+   "how_obtained": "Fixer (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Fixer%27s_Rod",
+   "passive": "10% chance for Fixer"
+  },
+  {
+   "name": "Flimsy Rod",
+   "lure_speed": 0,
+   "luck": 0,
+   "control": 0.0,
+   "resilience": 0,
+   "max_kg": 10.4,
+   "how_obtained": "Joining the game | 0C$ (Moosewood)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Flimsy_Rod",
+   "passive": "Quite the weak and unreliable rod. But, it can get the job done!"
+  },
+  {
+   "name": "Floatie Rod",
+   "lure_speed": 80,
+   "luck": 140,
+   "control": 0.05,
+   "resilience": 20,
+   "max_kg": 5000,
+   "how_obtained": "Competitive Carter (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Bar ASCENDS gradually while fish is inside the control bar, increasing progress speeds; descends when fish is outside. Minigame bar position moves vertically (detection region should allow vertical shift).",
+   "macro_tags": [
+    "bar_moves_vertically"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Floatie_Rod",
+   "passive": "10% chance for Floatie; During the minigame, the bar ascends upwards gradually, resulting in a gradual increase to all types of Progress Speed:; +30% Progress Speed; +10% Forced Progress Speed; +10% True Progress Speed; If the Fish is outside of the control bar, the bar descends back down, together with all types..."
+  },
+  {
+   "name": "Fortune Rod",
+   "lure_speed": 30,
+   "luck": 200,
+   "control": 0.05,
+   "resilience": 10,
+   "max_kg": 3000,
+   "how_obtained": "Purchasing | 11,000C$ (Roslit Bay)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Fortune_Rod",
+   "passive": "Extremely lucky rod with an odd tendency to attract significantly rarer fish than usual."
+  },
+  {
+   "name": "Free Spirit Rod",
+   "lure_speed": 55,
+   "luck": 150,
+   "control": 0.15,
+   "resilience": 10,
+   "max_kg": 30000,
+   "how_obtained": "100% Bestiary | 200,000C$ (Mineshaft)",
+   "currently_obtainable": true,
+   "macro_notes": "Falling gemstones +25% PS total; movement slashes.",
+   "macro_tags": [
+    "slash"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Free_Spirit_Rod",
+   "passive": "30% chance for Bloom; Upon reeling in a fish, 5 Gemstones fall with a 0.5 second interval, each granting +5% Progress Speed.; Totaling +25% Progress Speed.; 25% chance per fish movement to slash for +6% progress, stunning the fish for 0.35 seconds."
+  },
+  {
+   "name": "Friendly Rod",
+   "lure_speed": 85,
+   "luck": 105,
+   "control": 0.05,
+   "resilience": 40,
+   "max_kg": "inf",
+   "how_obtained": "Friend Quests (Moosewood)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Friendly_Rod",
+   "passive": "10% chance to reel in a Friend Fish"
+  },
+  {
+   "name": "Frog Rod",
+   "lure_speed": 60,
+   "luck": 100,
+   "control": 0.15,
+   "resilience": 15,
+   "max_kg": 650,
+   "how_obtained": "50% Bestiary | 12,000C$ (Mushgrove Swamp)",
+   "currently_obtainable": true,
+   "macro_notes": "Perfect catches spawn luck frogs; missing removes one.",
+   "macro_tags": [
+    "perfect_catch_bonus"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Frog_Rod",
+   "passive": "Getting a Perfect Catch has a 50% chance to spawn 1 Frog, increasing the player's Luck by +0.5x.; There can be a maximum of 3 Frogs.; Frogs stay for 2 minutes.; Missing a Perfect Catch will remove 1 Frog."
+  },
+  {
+   "name": "Frost Warden Rod",
+   "lure_speed": 10,
+   "luck": 45,
+   "control": 0.05,
+   "resilience": 15,
+   "max_kg": 2200,
+   "how_obtained": "Winter Bundle | 799 (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Frost_Warden_Rod",
+   "passive": "A frigid rod weilded by fierce angels. Build to fish in the coldest of waters."
+  },
+  {
+   "name": "Frostbane Rod",
+   "lure_speed": 80,
+   "luck": 85,
+   "control": 0.05,
+   "resilience": 35,
+   "max_kg": 1500,
+   "how_obtained": "Icestorm & Snowstorm Admin Events | 1,500,000C$ (Limited)",
+   "currently_obtainable": true,
+   "macro_notes": "Minigame passives (no control change needed): During : * 3% chance for Glacial * 30% chance for Chilled * +inf Max Kg * +20% Progress Speed ; During Night: * +20% Progress Speed ; During and Night: * +50% Progress Speed",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Frostbane_Rod",
+   "passive": "1% chance for Glacial; 10% chance for Chilled; During : * 3% chance for Glacial * 30% chance for Chilled * +inf Max Kg * +20% Progress Speed; During Night: * +20% Progress Speed; During and Night: * +50% Progress Speed"
+  },
+  {
+   "name": "Frostfire Rod",
+   "lure_speed": 20,
+   "luck": 35,
+   "control": 0.08,
+   "resilience": 12,
+   "max_kg": 2200,
+   "how_obtained": "XMAS Pack (II) | 799 (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Frostfire_Rod",
+   "passive": "A sleek fishing rod wreathed in flames and frost, designed to tackle the toughest catches with elemental flair."
+  },
+  {
+   "name": "Fruitline",
+   "lure_speed": 100,
+   "luck": 200,
+   "control": 0.0,
+   "resilience": 0,
+   "max_kg": "inf",
+   "how_obtained": "Fruit Lover Frank (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Fruit drops every 0.45s during minigame - collected by the bar (+1.2% each) and grants stat buffs incl. +10% Control. Extra objects.",
+   "macro_tags": [
+    "collectibles"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Fruitline",
+   "passive": "25% chance for Fruit-Crowned; +25% Progress Speed; Drops fruit every 0.45 seconds during fishing minigame:; Fruits despawn after 5 seconds and grants +1.2% Progress per collection.; Collecting a fruit grants the Fruity Blessing to self and nearby players within 10 studs for 6 seconds:; 1.1x Luck; 1.1x Lure Speed;..."
+  },
+  {
+   "name": "Fungal Rod",
+   "lure_speed": 40,
+   "luck": 45,
+   "control": 0.0,
+   "resilience": 20,
+   "max_kg": 200,
+   "how_obtained": "Agaric (Mushgrove Swamp)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Fungal_Rod",
+   "passive": "30% chance for Fungal; 70% chance to give 45s of +50% Luck after a catch"
+  },
+  {
+   "name": "Gardenkeeper Rod",
+   "lure_speed": 95,
+   "luck": 120,
+   "control": 0.25,
+   "resilience": 45,
+   "max_kg": 120000,
+   "how_obtained": "Crafting | 150,000C$ | Level 150 (Living Garden)",
+   "currently_obtainable": true,
+   "macro_notes": "Interval stuns (15%/0.8s, 2.5s); fully freezes fish after 65% progress (just hold position).",
+   "macro_tags": [
+    "fish_freeze"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Gardenkeeper_Rod",
+   "passive": "25% chance for Floral; 15% chance every 0.8 seconds to stun the fish for 2.5 seconds.; Fully freezes fish after reaching 65% Progress."
+  },
+  {
+   "name": "Gemstone Rod",
+   "lure_speed": 25,
+   "luck": 108,
+   "control": -0.1,
+   "resilience": -10,
+   "max_kg": "inf",
+   "how_obtained": "Crafting | 1,500,000C$ (Frozen Furnace)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Gemstone_Rod",
+   "passive": "Forged by the Frost-Born Smith from gems pried out of the Furnace walls. Bedazzled catches can bring up a gemstone alongside them."
+  },
+  {
+   "name": "Gingerbread Rod",
+   "lure_speed": 50,
+   "luck": 65,
+   "control": 0.1,
+   "resilience": 10,
+   "max_kg": 2000,
+   "how_obtained": "Purchasing | 5,000C$ (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Gingerbread_Rod",
+   "passive": "25% chance for Gingerbread"
+  },
+  {
+   "name": "Great Dreamer Rod",
+   "lure_speed": 75,
+   "luck": 147,
+   "control": 0.17,
+   "resilience": 17,
+   "max_kg": 100000,
+   "how_obtained": "50% Bestiary | 275,000C$ (Cursed Isle)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Great_Dreamer_Rod",
+   "passive": "Every 1-3 catches, gain another fish with a 50% chance for Cursed Touch and +19.28% Weight increase."
+  },
+  {
+   "name": "Great Rod of Oscar",
+   "lure_speed": 95,
+   "luck": 280,
+   "control": 0.1,
+   "resilience": 20,
+   "max_kg": 100000,
+   "how_obtained": "Purchasing | 2,500,000C$ | Level 250 (Ocean)",
+   "currently_obtainable": true,
+   "macro_notes": "Minigame passives (no control change needed): +30% Progress Speed",
+   "macro_tags": [
+    "progress_speed"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Great_Rod_of_Oscar",
+   "passive": "1.35× XP from fish; 20% chance for Oscar; +30% Progress Speed"
+  },
+  {
+   "name": "Hades' Soul-Scythe",
+   "lure_speed": 200,
+   "luck": 250,
+   "control": 0.1,
+   "resilience": 10,
+   "max_kg": "inf",
+   "how_obtained": "100% Bestiary | 25,000,000C$ | Level 750 (Hades' Underworld of Indefinite)",
+   "currently_obtainable": true,
+   "macro_notes": "10% chance +100% start progress (instant catch). Wisps strike fish (+4%/+6% each). Curse meter: perfect casts/catches fill it; when full -50% Resilience.",
+   "macro_tags": [
+    "instant_catch_chance",
+    "perfect_cast_bonus",
+    "passive_progress"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Hades%27_Soul-Scythe",
+   "passive": "10% chance to grant +100% progress at the start of the minigame.; +25% Fish Weight; 40% chance for Soultouched; Each catch affects Curse Meter by:; +6% per perfect cast; +5% per catch; +10% per perfect catch; -10% per reel snapped; Once full:; 100% chance for Hades' Curse; -50% Resilience; +50% Fish Weight; Every..."
+  },
+  {
+   "name": "Halibut Harpoon",
+   "lure_speed": 132,
+   "luck": 288,
+   "control": 0.1,
+   "resilience": 56,
+   "max_kg": "inf",
+   "how_obtained": "Dr. Monty | 50,000,000C$ | Level 1000 (The Deep) [not currently obtainable]",
+   "currently_obtainable": false,
+   "macro_notes": "Harpoons home to random spots marked with '!' - land them by having BOTH fish and landing zone inside the bar (+1% each). Extra markers in minigame. Can switch to Harpoon Gun with Q - do not press Q.",
+   "macro_tags": [
+    "extra_objects",
+    "avoid_key_Q"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Halibut_Harpoon",
+   "passive": "+10% Progress Speed; +20% Fish Weight; 20% chance for Bathyal; 20% chance for Thalassic; 20% chance for Hadal; 10% chance for Hadal to apply over the current mutation upon Perfect Catching.; Upon reeling in a fish, 15-35 harpoons home towards a random place within the minigame, indicated by an exclamation mark.; To..."
+  },
+  {
+   "name": "Hammyshork",
+   "lure_speed": 70,
+   "luck": 170,
+   "control": 0.15,
+   "resilience": 15,
+   "max_kg": "inf",
+   "how_obtained": "Hammi | Level 250 (Ocean)",
+   "currently_obtainable": true,
+   "macro_notes": "30% every 1.8s: bite pulls fish to the middle of the bar + 0.4s stun (+5%).",
+   "macro_tags": [
+    "fish_pulled_to_bar"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Hammyshork",
+   "passive": "35% chance for Feeding Frenzy; 30% chance every 1.8 seconds to bite for +5% progress, pulling the fish to the middle of the bar and stunning it for 0.4 seconds.; When fishing in a Fish Abundance, 40% chance to convert the current abundance into a Shark Hunt. Spawned Shark Hunts have a further 25% chance to become..."
+  },
+  {
+   "name": "Haunted Rod",
+   "lure_speed": 50,
+   "luck": 50,
+   "control": 0.05,
+   "resilience": 0,
+   "max_kg": 1000,
+   "how_obtained": "Witch (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Haunted_Rod",
+   "passive": "10% chance for Sinister; 10% chance for Ghastly"
+  },
+  {
+   "name": "Heaven's Rod",
+   "lure_speed": 65,
+   "luck": 250,
+   "control": 0.2,
+   "resilience": 30,
+   "max_kg": "inf",
+   "how_obtained": "Purchasing | 800,000C$ | Level 220 (Glacial Grotto)",
+   "currently_obtainable": true,
+   "macro_notes": "Mastery: 'Heavenly Beam' adds +20% progress.",
+   "macro_tags": [
+    "passive_progress"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Heaven%27s_Rod",
+   "passive": "35% chance for Heavenly; +20% Progress Speed; When above a Y-Level of 150: * +10% chance for Heavenly"
+  },
+  {
+   "name": "Ice Warpers Rod",
+   "lure_speed": 50,
+   "luck": 60,
+   "control": 0.15,
+   "resilience": 20,
+   "max_kg": 75000,
+   "how_obtained": "Purchasing | 65,000C$ (Frigid Cavern)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Ice_Warpers_Rod",
+   "passive": "25% chance for Blighted"
+  },
+  {
+   "name": "Igneous Rupturer",
+   "lure_speed": 60,
+   "luck": 100,
+   "control": 0.3,
+   "resilience": 85,
+   "max_kg": "inf",
+   "how_obtained": "100% Bestiary | 5,000,000C$ | Level 500 (Scoria Reach)",
+   "currently_obtainable": true,
+   "macro_notes": "4 rocks spawn while fishing, +12% each on hit.",
+   "macro_tags": [
+    "passive_progress"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Igneous_Rupturer",
+   "passive": "50% chance for Igneous; Spawns 4 rocks while fishing, each granting +12% Progress on hit.; +20% Progress Speed"
+  },
+  {
+   "name": "Jack-o-Blazer",
+   "lure_speed": 96,
+   "luck": 166.6,
+   "control": 0.16,
+   "resilience": 66,
+   "max_kg": "inf",
+   "how_obtained": "Headless Horseman (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Jack-o-Lanterns every 1s +8%.",
+   "macro_tags": [
+    "passive_progress"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Jack-o-Blazer",
+   "passive": "20% chance for Wicked; 2% chance for Jack's Curse; Every 1 second Jack-o-Lanterns fall, increasing Progress by +8%.; +15% Progress Speed"
+  },
+  {
+   "name": "Jinglestar Rod",
+   "lure_speed": 85,
+   "luck": 122.5,
+   "control": 0.4,
+   "resilience": 5,
+   "max_kg": "inf",
+   "how_obtained": "Advent Calendar (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Bell with ring counter: inputs ring the bell; 10 rings IN A ROW with CORRECT TIMING = +20% progress (2s CD); mistimed resets. Rhythmic clicking mini-objective.",
+   "macro_tags": [
+    "timed_input"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Jinglestar_Rod",
+   "passive": "25% chance for Jingle Bell; +25% Progress Speed; While fishing, there will be a visible Bell with a ring counter above it:; The ring counter always starts at 0; An input from the player will ring the Bell once, increasing the ring counter; The player must ring the Bell 10 times in a row with the correct timing;..."
+  },
+  {
+   "name": "Katana Rod",
+   "lure_speed": 95,
+   "luck": 150,
+   "control": 0.15,
+   "resilience": 10,
+   "max_kg": "inf",
+   "how_obtained": "Silver Scalper | 1,000,000C$ (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Movement slashes 25% for +6%.",
+   "macro_tags": [
+    "slash"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Katana_Rod",
+   "passive": "25% chance per fish movement to slash for +6% progress, stunning the fish for 0.35 seconds."
+  },
+  {
+   "name": "Kings Rod",
+   "lure_speed": 30,
+   "luck": 85,
+   "control": 0.15,
+   "resilience": 35,
+   "max_kg": "inf",
+   "how_obtained": "Purchasing | 100,000C$ (Keepers Altar)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Kings_Rod",
+   "passive": "5% chance for King's Blessing; +30% Fish Weight"
+  },
+  {
+   "name": "Kraken Rod",
+   "lure_speed": 60,
+   "luck": 185,
+   "control": 0.2,
+   "resilience": 15,
+   "max_kg": 115000,
+   "how_obtained": "Purchasing | 950,000C$ | Level 180 (Atlantis)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Kraken_Rod",
+   "passive": "After catching 5 fish, receive a random Legendary/Mythical/Exotic fish from bestiary collection.; 20% chance to duplicate caught fish; 10% chance for Tentacle Surge"
+  },
+  {
+   "name": "Krampus's Rod",
+   "lure_speed": 50,
+   "luck": 15,
+   "control": 0.15,
+   "resilience": 8,
+   "max_kg": 50000,
+   "how_obtained": "Crafting | 30,000C$ | Level 150 (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Krampus%27s_Rod",
+   "passive": "Every 10 catches, alternate between granting Lucky or Lure for 10 minutes."
+  },
+  {
+   "name": "Krampus-Kutter",
+   "lure_speed": 90,
+   "luck": 250,
+   "control": 0.1,
+   "resilience": 12,
+   "max_kg": "inf",
+   "how_obtained": "Purchasing | 10,000 Peppermints | Level 650 (Limited)",
+   "currently_obtainable": true,
+   "macro_notes": "Each cast RANDOMIZES Control (-0.2..+0.2), Resilience, Progress Speed, Stability -> bar width differs per cast (macro should measure bar width each minigame). 'Mystery Presents' appear; hovering bar over them opens random effects incl. +-0.1 Control, +-50% bar/fish speed, freeze player.",
+   "macro_tags": [
+    "random_control",
+    "extra_objects",
+    "bar_speed_changes"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Krampus-Kutter",
+   "passive": "40% chance to multiply Final Weight by 2.5×; 60% chance to multiply Final Weight by 0.8×; 25% chance for Nice; 25% chance for Naughty; Every 1 second, 38% chance to slash for 5% progress, stunning the fish for 0.35 seconds.; Every 2.7 seconds, 38% chance to slash for 10% progress, stunning the fish for 0.35..."
+  },
+  {
+   "name": "Lemonade Serenade",
+   "lure_speed": 100,
+   "luck": 230,
+   "control": 0.2,
+   "resilience": 20,
+   "max_kg": "inf",
+   "how_obtained": "Purchasing | 20 Lagoon lemonade (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "HOLDING input squeezes (shrinks) the Control Bar up to 2.5s, producing lemonade drops; on RELEASE drops rain (+5% if on bar). 5% chance +100% start progress. Holding changes bar width.",
+   "macro_tags": [
+    "hold_mechanic",
+    "control_changes",
+    "instant_catch_chance"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Lemonade_Serenade",
+   "passive": "33% chance for Lemon; 5% chance to gain +100% Progress at the start of the minigame; +40% Progress Speed; Every 30 seconds the player gains a fish mutated with Lemon; Every catch reduces the time by 15 seconds; While fishing, holding an input causes the Control Bar to become squeezed for up to 2.5 seconds; A Drop..."
+  },
+  {
+   "name": "Leprechaun Line",
+   "lure_speed": 55,
+   "luck": 350,
+   "control": 0.0,
+   "resilience": 14,
+   "max_kg": 14000,
+   "how_obtained": "Clover Captain (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Leprechaun_Line",
+   "passive": "10% chance for Lucky Gold; 1% chance for a Four Leaf Clover to be given along with caught fish.; After catching a Lucky Gold fish, grants +1× Server Luck for 45 seconds.; Up to 8x Server Luck; -90% Bait Effectiveness; -200% chance for Bait Preservation"
+  },
+  {
+   "name": "Leviathan's Fang Rod",
+   "lure_speed": 85,
+   "luck": 220,
+   "control": 0.1,
+   "resilience": 10,
+   "max_kg": "inf",
+   "how_obtained": "Purchasing | 350,000C$ (Veil of the Forsaken)",
+   "currently_obtainable": true,
+   "macro_notes": "Movement slashes; bypasses Scylla progress lock.",
+   "macro_tags": [
+    "slash"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Leviathan%27s_Fang_Rod",
+   "passive": "25% chance per fish movement to slash for +3% progress, stunning the fish for 0.35 seconds.; While catching Scylla: * +50% Resilience * +4% Progress; Bypasses Scylla Progress Speed lock."
+  },
+  {
+   "name": "Liberty-Line",
+   "lure_speed": 75,
+   "luck": 150,
+   "control": 0.1,
+   "resilience": 15,
+   "max_kg": "inf",
+   "how_obtained": "Liberty Larry (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Firework +30% at start, periodic +5% fireworks onto control bar.",
+   "macro_tags": [
+    "passive_progress"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Liberty-Line",
+   "passive": "25% chance for Liberty; Drops a firework on to the control bar which grants +30% Progress at the start of the minigame.; Every seconds, % chance to drop a firework on to the control bar which grants +5% Progress."
+  },
+  {
+   "name": "Lobster Rod",
+   "lure_speed": 60,
+   "luck": 110,
+   "control": 0.3,
+   "resilience": 10,
+   "max_kg": 50000,
+   "how_obtained": "Mike (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Lobster_Rod",
+   "passive": "30% Chance for Lobster"
+  },
+  {
+   "name": "Long Rod",
+   "lure_speed": 20,
+   "luck": 80,
+   "control": -0.1,
+   "resilience": 20,
+   "max_kg": 250,
+   "how_obtained": "Purchasing | 3,000C$ (Moosewood)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Long_Rod",
+   "passive": "Not the strongest, but it’s sure the longest! Is this really needed?"
+  },
+  {
+   "name": "Lucid Rod",
+   "lure_speed": 80,
+   "luck": 100,
+   "control": -0.05,
+   "resilience": 45,
+   "max_kg": 500000,
+   "how_obtained": "Crafting | 80,000C$ | Level 50 (Cultist Lair)",
+   "currently_obtainable": true,
+   "macro_notes": "Minigame passives (no control change needed): +10% Progress Speed",
+   "macro_tags": [
+    "progress_speed"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Lucid_Rod",
+   "passive": "20% chance for Lucid; Duplicates caught Lucid fish.; +10% Progress Speed; During Clear: * 30% chance for Lucid * Triplicates caught Lucid fish."
+  },
+  {
+   "name": "Lucky Rod",
+   "lure_speed": 20,
+   "luck": 177,
+   "control": 0.07,
+   "resilience": 7,
+   "max_kg": 175,
+   "how_obtained": "Purchasing | 4,500C$ (Moosewood)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Lucky_Rod",
+   "passive": "Seems to attract a handful of rare fish. Not sure why?.. Maybe I should buy a lottery ticket?"
+  },
+  {
+   "name": "Lullaby",
+   "lure_speed": 90,
+   "luck": 225,
+   "control": 0.25,
+   "resilience": 25,
+   "max_kg": "inf",
+   "how_obtained": "Simon | Level 500 (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Moonlight Ray every 2-4 'measures' flings fish to the CENTRE + 0.5s stun (+5%). Mastery: metronome-hit progress.",
+   "macro_tags": [
+    "fish_pulled_to_bar"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Lullaby",
+   "passive": "24% chance for Prismatic; 18% chance for Rainbow; 12% chance for Mythical; +2% chance for Shiny or Sparkling; During Night: * 30% chance for Prismatic; Every 2-4 measures, a Moonlight Ray will blast the fish:; Fish is flung to the center; Stuns for 0.5 seconds; +5% Progress"
+  },
+  {
+   "name": "Luminescent Oath",
+   "lure_speed": 85,
+   "luck": 200,
+   "control": 0.1,
+   "resilience": 12,
+   "max_kg": 250000,
+   "how_obtained": "100% Bestiary | 1,000,000C$ | Level 500 (Luminescent Cavern)",
+   "currently_obtainable": true,
+   "macro_notes": "During a perfect catch the CONTROL BAR GRADUALLY SHRINKS while Forced PS rises; Resilience ramps up 1.5x over 15s.",
+   "macro_tags": [
+    "control_changes",
+    "perfect_catch_bonus"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Luminescent_Oath",
+   "passive": "15% chance for Luminescent; 5% chance for slashes, that fill up 1% progress with no stun, every 0.25 seconds.; Chances for slashes increase by 10% every second.; 15% chance to grant +20% Progress at the start of the minigame.; During Perfect Catch:; The control bar gradually decreases in size.; Forced Progress..."
+  },
+  {
+   "name": "Luminous Rod",
+   "lure_speed": 70,
+   "luck": 95,
+   "control": 0.1,
+   "resilience": 25,
+   "max_kg": 60000,
+   "how_obtained": "Dr. Vane (The Deep)",
+   "currently_obtainable": true,
+   "macro_notes": "Minigame passives (no control change needed): +10% Progress Speed ; During Night: * +30% Progress Speed",
+   "macro_tags": [
+    "progress_speed"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Luminous_Rod",
+   "passive": "10% chance for Bioluminescent; 30% chance for Luminous; +10% Progress Speed; During Night: * +30% Progress Speed"
+  },
+  {
+   "name": "Maelstrom",
+   "lure_speed": 80,
+   "luck": 85,
+   "control": 0.15,
+   "resilience": 35,
+   "max_kg": "inf",
+   "how_obtained": "Purchasing | 3,250,000C$ (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Charge Meter: HOLD to charge (random rate), RELEASE while >80% with fish in bar = +15% progress and 25% chance to freeze fish 2-4s. -10% PS.",
+   "macro_tags": [
+    "hold_charge_meter",
+    "timed_input"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Maelstrom",
+   "passive": "30% chance for Frostbitten; -10% Progress Speed; While fishing, there will be a visible \"Charge Meter\" above the fishing bar:; Holding an input will cause the Charge Meter to accumulate Charge at a random rate.; The Charge will start decreasing if it reaches 100% of the Charge Meter.; Returning to 0% Charge will..."
+  },
+  {
+   "name": "Magma Rod",
+   "lure_speed": 45,
+   "luck": 55,
+   "control": 0.15,
+   "resilience": 0,
+   "max_kg": 1200,
+   "how_obtained": "Orc (Roslit Volcano)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Magma_Rod",
+   "passive": "35% chance for Ember"
+  },
+  {
+   "name": "Magnet Rod",
+   "lure_speed": -10,
+   "luck": 0,
+   "control": 0.05,
+   "resilience": 0,
+   "max_kg": 10000,
+   "how_obtained": "Purchasing | 15,000C$ (Terrapin Island)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Magnet_Rod",
+   "passive": "Multiplies non-Crate catch chance by 0.01% (near-guaranteeing Crates)"
+  },
+  {
+   "name": "Marrow Rod",
+   "lure_speed": 30,
+   "luck": 80,
+   "control": 0.1,
+   "resilience": 11,
+   "max_kg": 100000,
+   "how_obtained": "Crafting | 100,000C$ | Level 200 (Drylands)",
+   "currently_obtainable": true,
+   "macro_notes": "Control hard-capped at 0.4.",
+   "macro_tags": [
+    "control_cap"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Marrow_Rod",
+   "passive": "2.5× Stats in the Drylands; 35% chance for Marrow; Control has a hard limit of 0.4"
+  },
+  {
+   "name": "Masterline Rod",
+   "lure_speed": 1000,
+   "luck": 350,
+   "control": 0.2,
+   "resilience": 50,
+   "max_kg": "inf",
+   "how_obtained": "100% Rod Journal & Bestiary (Regionless)",
+   "currently_obtainable": true,
+   "macro_notes": "Heaven's Ray every 1-3s: +7.5% progress, 1s stun. +50% PS / +25% Forced PS.",
+   "macro_tags": [
+    "passive_progress",
+    "fish_stun"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Masterline_Rod",
+   "passive": "30% chance for Ascended; 25% chance for Blessed; +8% chance for Shiny; +8% chance for Sparkling; +50% Progress Speed; +25% Forced Progress Speed; Every 1-3 seconds, a Heaven's Ray will blast the fish:; Grants 7.5% Progress; Stuns for 1 second"
+  },
+  {
+   "name": "Merchant Rod",
+   "lure_speed": 75,
+   "luck": 60,
+   "control": 0.05,
+   "resilience": 18,
+   "max_kg": 5000,
+   "how_obtained": "Purchasing | 20,000E$ (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Merchant_Rod",
+   "passive": "50% chance to catch a random bait (excluding Limited Time Baits)"
+  },
+  {
+   "name": "Merlin's Staff",
+   "lure_speed": 80,
+   "luck": 254,
+   "control": 0.1,
+   "resilience": 50,
+   "max_kg": "inf",
+   "how_obtained": "Merlin | 800,000C$ (Sunstone Island)",
+   "currently_obtainable": true,
+   "macro_notes": "While fish in bar Control GRADUALLY DECREASES to -0.2, then +30% progress and Control resets (cooldown). Bar width oscillates.",
+   "macro_tags": [
+    "control_changes"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Merlin%27s_Staff",
+   "passive": "35% chance for Magical; While the fish is inside the fishing bar:; Control gradually decreases until it reaches -0.2.; Gains +30% Progress after Control reaches -0.2.; Control is reset to its original value, and the ability goes on a cooldown."
+  },
+  {
+   "name": "Meteoric Rod",
+   "lure_speed": 75,
+   "luck": 175,
+   "control": 0.05,
+   "resilience": 25,
+   "max_kg": 550000,
+   "how_obtained": "Meteor Maniac Matthew (Astral Observatory)",
+   "currently_obtainable": true,
+   "macro_notes": "Meteors (13% width) fall onto the minigame every 4-6.5s: DODGE them with the control bar (+10%); getting hit = -15% progress. Macro must avoid meteor positions.",
+   "macro_tags": [
+    "dodge_hazard"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Meteoric_Rod",
+   "passive": "20% chance for Cragged; Every 4 - 6.5 seconds, a single Meteor falls onto the minigame (up to 5 Meteors total per catch). * The Meteor has a width of 13% of the minigame. * Dodging the Meteor grants +10% Progress and 1.05× Final Fish weight, up to a maximum of 1.25×. * If the Meteor hits the player's Control Bar,..."
+  },
+  {
+   "name": "Microphone Rod",
+   "lure_speed": 100,
+   "luck": 80,
+   "control": 0.0,
+   "resilience": 30,
+   "max_kg": 200,
+   "how_obtained": "Streamer (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Microphone_Rod",
+   "passive": "10% chance for Amped"
+  },
+  {
+   "name": "Midas Rod",
+   "lure_speed": 70,
+   "luck": 79,
+   "control": 0.2,
+   "resilience": -30,
+   "max_kg": 4000,
+   "how_obtained": "Purchasing | 55,000C$ (Ocean)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Midas_Rod",
+   "passive": "100% chance for Midas"
+  },
+  {
+   "name": "MiguRod",
+   "lure_speed": 427,
+   "luck": 237,
+   "control": 0.101,
+   "resilience": -185,
+   "max_kg": "inf",
+   "how_obtained": "Migura | 4,014,014C$ | Level 401 (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "+31% start progress. 'Chimera's Wrath' (41% per fish movement): 3 slashes appear on the minigame that must be DODGED (+4% per dodge); the bar is CUT where hit.",
+   "macro_tags": [
+    "dodge_hazard",
+    "control_changes"
+   ],
+   "wiki": "https://fischipedia.org/wiki/MiguRod",
+   "passive": "40.1% for Supersonic; Grants +31% progress at the start of the minigame.; Every 3 catches, activates Mesmerizer which grants 2 different fish with:; 100% chance for Mesmerized; +14% chance for Shiny; 9% chance for Enchant Relic; 1% chance for Exalted Relic; 41% chance per fish movement, to activate Chimera's..."
+  },
+  {
+   "name": "Milk Rod",
+   "lure_speed": 100,
+   "luck": 125,
+   "control": 0.25,
+   "resilience": 10,
+   "max_kg": "inf",
+   "how_obtained": "Santa (Limited)",
+   "currently_obtainable": true,
+   "macro_notes": "+30% start progress.",
+   "macro_tags": [
+    "passive_progress"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Milk_Rod",
+   "passive": "Grants +30% Progress at the start of the minigame."
+  },
+  {
+   "name": "Mission Specialist's Rod",
+   "lure_speed": 60,
+   "luck": 60,
+   "control": 0.1,
+   "resilience": 40,
+   "max_kg": 5000,
+   "how_obtained": "Mission Specialist (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Mission_Specialist%27s_Rod",
+   "passive": "10% chance for Mission Specialist"
+  },
+  {
+   "name": "Moonlit Rod",
+   "lure_speed": 78,
+   "luck": 160,
+   "control": 0.05,
+   "resilience": 30,
+   "max_kg": 250,
+   "how_obtained": "Purchasing | 75S$ (The Shady Bazaar)",
+   "currently_obtainable": true,
+   "macro_notes": "Night buff +25/50% PS.",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Moonlit_Rod",
+   "passive": "Grants the Moonlit Blessing effect for 2 minutes after 10 fish are caught during Night:; +25% Progress Speed; +75% Luck; 100% chance for Lunar; The granted Status Effect's effects are amplified during Moonlit Mirage:; +50% Progress Speed; +150% Luck; +25% Fish Weight; 100% chance for Lunar"
+  },
+  {
+   "name": "Mythical Rod",
+   "lure_speed": 40,
+   "luck": 60,
+   "control": 0.05,
+   "resilience": 15,
+   "max_kg": 2500,
+   "how_obtained": "Purchasing | 90,000C$ (Ocean)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Mythical_Rod",
+   "passive": "30% chance for Mythical"
+  },
+  {
+   "name": "Nates Blade",
+   "lure_speed": 119,
+   "luck": 244,
+   "control": 0.0,
+   "resilience": 44,
+   "max_kg": "inf",
+   "how_obtained": "Miso (Sunstone Island)",
+   "currently_obtainable": true,
+   "macro_notes": "Movement slashes; after quest: +50% PS and +0.045 Control every 0.6s (BAR GROWS during reel).",
+   "macro_tags": [
+    "control_changes",
+    "slash"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Nates_Blade",
+   "passive": "+100% Fish Weight; 33% chance for Lumpy; 33% chance for Rockstar; 33% chance for Bubblegum; 25% chance per fish movement to slash for +6% progress, stunning the fish for 0.335 seconds.; If Nate's Quest: The Final Showdown is completed: * Slash chance increased to 45%.; +50% Progress Speed; Grants +0.045 Control..."
+  },
+  {
+   "name": "Necrotic Rod",
+   "lure_speed": 82,
+   "luck": 143,
+   "control": 0.05,
+   "resilience": 66,
+   "max_kg": 400000,
+   "how_obtained": "Crafting | 660,000C$ | Level 100 (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Every 2s while reeling: Control -10% of current (bar shrinks over time), Progress Speed rises, Resilience +10%.",
+   "macro_tags": [
+    "control_changes"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Necrotic_Rod",
+   "passive": "30% chance for Necrotic; +13% Progress Speed; Every 2 seconds while reeling a fish:; Reduces Control by 10% of its current value; Increases Progress Speed by 10% of its current value, increased by 100%; Increases Resilience by 10%"
+  },
+  {
+   "name": "New Years Rod",
+   "lure_speed": 26,
+   "luck": 126,
+   "control": 0.26,
+   "resilience": 26,
+   "max_kg": 26000,
+   "how_obtained": "Purchasing | 20,260C$ (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Minigame passives (no control change needed): +26% Progress Speed ; While catching New Years fish: * +100% Progress Speed",
+   "macro_tags": [
+    "progress_speed"
+   ],
+   "wiki": "https://fischipedia.org/wiki/New_Years_Rod",
+   "passive": "15% chance for New Years; +26% Progress Speed; While catching New Years fish: * +100% Progress Speed"
+  },
+  {
+   "name": "Nico's Yarncaster",
+   "lure_speed": 65,
+   "luck": 75,
+   "control": 0.1,
+   "resilience": 35,
+   "max_kg": 10000,
+   "how_obtained": "Crazy Cat Lady (Crystal Cove)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Nico%27s_Yarncaster",
+   "passive": "30% chance for Skrunkly; While the is equipped: * 30% chance for Nico's Nyantics; Every 60s while idle, 33% chance for Nico the cat to give a Nico's Nyantics fish with a size equal to its base weight + minimum weight:; 10% chance for Trash; 18% chance for Common; 17% chance for Uncommon; 13% chance for Unusual and..."
+  },
+  {
+   "name": "NilCaster",
+   "lure_speed": 101,
+   "luck": 101,
+   "control": 0.101,
+   "resilience": 10.1,
+   "max_kg": 1010101,
+   "how_obtained": "Given to select Game Testers with significant testing contributions (Limited)",
+   "currently_obtainable": true,
+   "macro_notes": "Each cast randomizes Control (+0.4/-0.35), Resilience (+-80), PS (+-100%). Measure bar width per minigame.",
+   "macro_tags": [
+    "random_control"
+   ],
+   "wiki": "https://fischipedia.org/wiki/NilCaster",
+   "passive": "50% chance for Nuclear; +101.010101% Progress Speed; Each cast randomizes a boost to stats:; ±80 Resilience; +0.4/-0.35 Control; ±100% Progress Speed; -99%/+200% Fish Weight"
+  },
+  {
+   "name": "No-Life Rod",
+   "lure_speed": 100,
+   "luck": 105,
+   "control": 0.28,
+   "resilience": 10,
+   "max_kg": "inf",
+   "how_obtained": "Leveling Up | Level 500 (Regionless)",
+   "currently_obtainable": true,
+   "macro_notes": "Movement slashes; mastery +0.05 Control.",
+   "macro_tags": [
+    "slash"
+   ],
+   "wiki": "https://fischipedia.org/wiki/No-Life_Rod",
+   "passive": "50% chance for; +25% Progress Speed.; 1.25× XP from fish; 25% chance per fish movement to slash for +6% progress, stunning the fish for 0.35 seconds."
+  },
+  {
+   "name": "Noctone",
+   "lure_speed": 85,
+   "luck": 155,
+   "control": 0.25,
+   "resilience": 65,
+   "max_kg": 200000,
+   "how_obtained": "Axe of Rhoads | Level 1000 (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Minigame passives (no control change needed): +20% Progress Speed ; +5% Forced Progress Speed",
+   "macro_tags": [
+    "progress_speed"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Noctone",
+   "passive": "+7% chance for Shiny; +7% chance for Sparkling; 40% chance for Glowy; 20% chance for Greedy; +20% Progress Speed; +5% Forced Progress Speed"
+  },
+  {
+   "name": "Nocturnal Rod",
+   "lure_speed": 50,
+   "luck": 90,
+   "control": 0.1,
+   "resilience": 15,
+   "max_kg": 10000,
+   "how_obtained": "Purchasing | 15,000C$ (Vertigo)",
+   "currently_obtainable": true,
+   "macro_notes": "Minigame passives (no control change needed): During Night * +10% Progress Speed * 8% chance for Luminescent",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Nocturnal_Rod",
+   "passive": "During Night * +10% Progress Speed * 8% chance for Luminescent; Removes time preference Luck penalty"
+  },
+  {
+   "name": "Noiseform",
+   "lure_speed": 125,
+   "luck": 290,
+   "control": 0.0,
+   "resilience": 65,
+   "max_kg": "inf",
+   "how_obtained": "Mysterious Shadow (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Zones (3 x 12% of bar) spawn: 3 warnings flash the CORRECT zone, then a beam strikes - bar must sit on the correct zone (+20%); wrong zone = -28% Control; 4 wrong selections END the minigame. Arrow barrage +20%.",
+   "macro_tags": [
+    "zone_select",
+    "control_changes",
+    "fail_condition"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Noiseform",
+   "passive": "+15% Progress Speed; +7% Forced Progress Speed; +22% Weight Boost; 35% chance for Soultorn; 25% chance for Flowed; Every catch, 35% chance to gain a Soultorn fish of Legendary or higher rarity, with a 1.85x Weight Boost; 50% every 3.5 seconds for 3 Zones to spawn during the minigame:; Each Zone takes up 12% of the..."
+  },
+  {
+   "name": "North Pole",
+   "lure_speed": 90,
+   "luck": 177,
+   "control": 0.0,
+   "resilience": 25,
+   "max_kg": "inf",
+   "how_obtained": "Crafting | 15,000 Bells | Level 500 (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Movement slashes 24% for +12%; +40% PS while fish inside bar.",
+   "macro_tags": [
+    "slash"
+   ],
+   "wiki": "https://fischipedia.org/wiki/North_Pole",
+   "passive": "25% chance for Permafrost; 24% chance per fish movement to slash for +12% progress, stunning the fish for 0.25 seconds.; While the fish is inside the fishing bar: * +10% Forced Progress Speed * +40% Progress Speed"
+  },
+  {
+   "name": "North-Star Rod",
+   "lure_speed": 5,
+   "luck": 30,
+   "control": 0.04,
+   "resilience": 12,
+   "max_kg": 875,
+   "how_obtained": "Advent Calendar (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/North-Star_Rod",
+   "passive": "Powered by the intensely bright shine of the Northern Star"
+  },
+  {
+   "name": "Northstar Line",
+   "lure_speed": 99,
+   "luck": 125,
+   "control": 0.05,
+   "resilience": 25,
+   "max_kg": 100000,
+   "how_obtained": "Purchasing | 12,000 Peppermints | Level 500 (Limited)",
+   "currently_obtainable": true,
+   "macro_notes": "Stars fall on the fish every 2-4s: +4% each if fish on bar, +2% if off.",
+   "macro_tags": [
+    "passive_progress"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Northstar_Line",
+   "passive": "25% chance for Northstar; +5% chance for Shiny; +5% chance for Sparkling; Every 2&ndash;4 seconds, 4&ndash;5 Shining Stars fall onto the fish: * Each star adds a +2% chance for Northstar * If the fish is on the bar, +4% progress per star * If the fish is off the bar, +2% progress per star"
+  },
+  {
+   "name": "Nutcracker Caster",
+   "lure_speed": 60,
+   "luck": 100,
+   "control": 0.1,
+   "resilience": 15,
+   "max_kg": 75000,
+   "how_obtained": "Advent Calendar (Fischmas 3)",
+   "currently_obtainable": true,
+   "macro_notes": "Every 8s winds up 1.5s then bites fish (+15%, 2s stun) - BUT if the control bar is on the fish at that moment Control -25% (recovers over 6s). Ideally move bar off the fish during wind-up.",
+   "macro_tags": [
+    "control_changes",
+    "timed_avoid"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Nutcracker_Caster",
+   "passive": "25% chance for Nutty; Every 8 seconds, winds up for 1.5 seconds and bites down on the fish for +15% Progress, stunning the fish for 2 seconds.; If the control bar is on the fish, instead reduces control by 25%, recovering over 6 seconds."
+  },
+  {
+   "name": "Olympian Godbreaker",
+   "lure_speed": 98.1,
+   "luck": 265,
+   "control": 0.18,
+   "resilience": 19.81,
+   "max_kg": "inf",
+   "how_obtained": "100% Bellona's Frenzy of War, Apollo's Song of Light, Poseidon's Storm of Floods, Zeus's Thunder of Chaos, Hades' Underworld of Indefinite & Olympian Fissure Bestiary | 50,000,000C$ | Level 981 (Olympian Fissure)",
+   "currently_obtainable": true,
+   "macro_notes": "50%/1.25s pulls fish toward bar (+3%). 'Starcaller Cry' -0.15 Control. Meteor shower 12 x +6%.",
+   "macro_tags": [
+    "fish_pulled_to_bar",
+    "control_changes"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Olympian_Godbreaker",
+   "passive": "30% chance for Gravitas; 30% chance for Cragged; +35% Progress Speed; 50% Chance every 1.25 Seconds to pull the fish towards the bar, granting +3% Progress if the fish is within the bar; 30% chance to trigger Starcaller Cry:; -0.15 Control.; +5 Disturbance for the next 3 Catches; Starcaller Cry Summons Black Hole..."
+  },
+  {
+   "name": "Omniscient Spinecaster",
+   "lure_speed": 120,
+   "luck": 300,
+   "control": 0.05,
+   "resilience": 30,
+   "max_kg": "inf",
+   "how_obtained": "Crafting (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Crow pulls fish INTO the control bar every 2-3s (+4-10%). Two crow modes.",
+   "macro_tags": [
+    "fish_pulled_to_bar"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Omniscient_Spinecaster",
+   "passive": "10% chance per fish movement to slash for +1% Progress with no stun; +50% Progress Speed; An Omniscient Crow follows the player; The rod features 2 interchangeable modes for the Omniscient Crow; Offensive:; Catches an extra fish every 30–60 seconds.; Every 3 seconds, grants +10% Progress and pulls the fish into the..."
+  },
+  {
+   "name": "Onirifalx",
+   "lure_speed": 777,
+   "luck": 277,
+   "control": 0.17,
+   "resilience": -Infinity,
+   "max_kg": "inf",
+   "how_obtained": "Nick | Level 1000 (The Depths)",
+   "currently_obtainable": true,
+   "macro_notes": "-0.01 Control per perfect catch (max -0.1) - bar shrinks with perfect streak; +5% PS per perfect catch.",
+   "macro_tags": [
+    "control_changes",
+    "perfect_catch_bonus"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Onirifalx",
+   "passive": "50% chance for Levitas; 7% chance for Sacratus; 3% chance for Puritas; 30% chance to grant +30% progress at the start of the minigame; +70% Progress Speed; +5% Progress Speed per Perfect Catch; +50% max; -0.01 Control per Perfect Catch; -0.1 max"
+  },
+  {
+   "name": "Oppressor",
+   "lure_speed": 300,
+   "luck": 310,
+   "control": 0.1,
+   "resilience": 35,
+   "max_kg": "inf",
+   "how_obtained": "Tormentor | 70,000,000C$ (Underground Music Venue) [not currently obtainable]",
+   "currently_obtainable": false,
+   "macro_notes": "Projectile lands at a random spot: PARRY by keeping the control bar on the landing location and pressing SPECIAL ACTION KEYBIND (Shift/right-click) on time (+25%, bounce parry +10%). Missing: Control x0.85, progress x0.88, BAR STUNNED 2s. 1.3x bar movement speed; slashes lower Control by 0.005 each.",
+   "macro_tags": [
+    "special_action_key",
+    "timed_input",
+    "bar_speed_changes",
+    "control_changes"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Oppressor",
+   "passive": "+45% Progress Speed; +10% Forced Progress Speed; 20% chance every second to slash for +10% progress, stunning the fish for 1.5 seconds.; Each successful slash lowers Control by -0.005.; +65% Fish Weight; Fish caught while not missing any parries have a chance for the following mutations: * 40% chance for..."
+  },
+  {
+   "name": "Original No-Life Rod",
+   "lure_speed": 99,
+   "luck": 100,
+   "control": 0.2,
+   "resilience": 10,
+   "max_kg": "inf",
+   "how_obtained": "OG No-Life Rod Admin Event | 1C$ (Limited)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Original_No-Life_Rod",
+   "passive": "20% chance for Hexed"
+  },
+  {
+   "name": "Paintbrush",
+   "lure_speed": 1618,
+   "luck": 333,
+   "control": 0.123,
+   "resilience": 45,
+   "max_kg": 123456789,
+   "how_obtained": "Given to winners of the Art Contest in the Fisch Discord Server (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "+314% Progress Speed - very fast reels.",
+   "macro_tags": [
+    "fast_reel"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Paintbrush",
+   "passive": "+10% chance for Shiny; +10% chance for Sparkling; 50% chance for Mythical; +314% Progress Speed"
+  },
+  {
+   "name": "Paleontologist's Rod",
+   "lure_speed": 60,
+   "luck": 150,
+   "control": 0.1,
+   "resilience": 10,
+   "max_kg": 5000,
+   "how_obtained": "Paleontologist (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Paleontologist%27s_Rod",
+   "passive": "10% chance for Paleontologist"
+  },
+  {
+   "name": "Paper Fan Rod",
+   "lure_speed": 70,
+   "luck": 75,
+   "control": -0.05,
+   "resilience": 10,
+   "max_kg": 1500,
+   "how_obtained": "Purchasing | 70,000C$ (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Movement slashes 70% for +1.5%.",
+   "macro_tags": [
+    "slash"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Paper_Fan_Rod",
+   "passive": "70% chance per fish movement to slash for +1.5% progress, stunning the fish for 0.1 seconds."
+  },
+  {
+   "name": "Part",
+   "lure_speed": 0,
+   "luck": 0,
+   "control": 0.0,
+   "resilience": 0,
+   "max_kg": "inf",
+   "how_obtained": "BasePart | Level 1 (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Part",
+   "passive": "100% for Part"
+  },
+  {
+   "name": "Patriot Rod",
+   "lure_speed": 70,
+   "luck": 100,
+   "control": 0.04,
+   "resilience": 7,
+   "max_kg": 742025,
+   "how_obtained": "Code (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Minigame passives (no control change needed): +100% Progress Speed when catching a Patriotic fish",
+   "macro_tags": [
+    "progress_speed"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Patriot_Rod",
+   "passive": "20% chance for Patriotic; +100% Progress Speed when catching a Patriotic fish"
+  },
+  {
+   "name": "Pen Rod",
+   "lure_speed": 65,
+   "luck": 150,
+   "control": 0.15,
+   "resilience": 10,
+   "max_kg": "inf",
+   "how_obtained": "Given to Wiki Editors with significant editing contributions (Limited)",
+   "currently_obtainable": true,
+   "macro_notes": "Movement slashes 52% for +5.2%.",
+   "macro_tags": [
+    "slash"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Pen_Rod",
+   "passive": "52% chance per fish movement to slash for 5.2% progress, stunning the fish for 0.35 seconds; 52% chance for Glyphed"
+  },
+  {
+   "name": "Peppermint Rod",
+   "lure_speed": 350,
+   "luck": 50,
+   "control": 0.12,
+   "resilience": 12,
+   "max_kg": 10000,
+   "how_obtained": "Purchasing | 4,000 Bells (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Peppermint_Rod",
+   "passive": "25% chance for Peppermint"
+  },
+  {
+   "name": "Phoenix Rod",
+   "lure_speed": 55,
+   "luck": 80,
+   "control": 0.02,
+   "resilience": 15,
+   "max_kg": 8000,
+   "how_obtained": "Purchasing | 50,000C$ (Ancient Isle)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Phoenix_Rod",
+   "passive": "40% chance for Scorched; 10% chance for Solarblaze"
+  },
+  {
+   "name": "Pinion's Aria",
+   "lure_speed": 142,
+   "luck": 242,
+   "control": 0.0,
+   "resilience": 4.2,
+   "max_kg": "inf",
+   "how_obtained": "Mysterious Songstress | Level 424 (Crystal Cove)",
+   "currently_obtainable": true,
+   "macro_notes": "+100% FISHING BAR MOVEMENT SPEED. Notes fall across the bar every 2s->1s: catching a note with the bar = +0.025 Control (to +0.2), +3% progress; MISSING a note = -15% Control, -10% progress, +50% fish speed. 7 notes in a row = Resonance (fish follows bar). External Control boosts halved.",
+   "macro_tags": [
+    "collectibles",
+    "bar_speed_changes",
+    "control_changes"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Pinion%27s_Aria",
+   "passive": "Upon perfect catching, grants 2.42× XP from fish.; Opposed to the regular 1.5x.; 42% chance for Harmonized; +14.2% chance for Shiny; +15% Progress Speed; +7% Forced Progress Speed; +10% Starting Progress; Control boosts from External Sources are reduced by 50%.; +100% Fishing Bar Movement Speed; While fishing,..."
+  },
+  {
+   "name": "Plaguereaver",
+   "lure_speed": 15,
+   "luck": 175,
+   "control": 0.4,
+   "resilience": 0,
+   "max_kg": "inf",
+   "how_obtained": "Plagued Reaper | 13,750,000C$ | Level 650 (Toxic Grove)",
+   "currently_obtainable": true,
+   "macro_notes": "+40% start progress, +75% PS, rare 5s-stun slash.",
+   "macro_tags": [
+    "passive_progress",
+    "fast_reel"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Plaguereaver",
+   "passive": "Grants +40% Progress at the start of the minigame.; +75% Progress Speed; 2% chance per fish movement to slash for +20% progress, stunning the fish for 5 seconds.; 15% chance for Plagued"
+  },
+  {
+   "name": "Plastic Rod",
+   "lure_speed": 20,
+   "luck": 15,
+   "control": 0.0,
+   "resilience": 10,
+   "max_kg": 100,
+   "how_obtained": "Purchasing | 750C$ (Moosewood)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Plastic_Rod",
+   "passive": "Made of ABS plastic; You can trust this rod will last you."
+  },
+  {
+   "name": "Polaris Serenade",
+   "lure_speed": 100,
+   "luck": 300,
+   "control": 0.4,
+   "resilience": 40,
+   "max_kg": "inf",
+   "how_obtained": "Nick | 50,000,000C$ | Level 1000 (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "10% chance +75% start progress; +30% PS.",
+   "macro_tags": [
+    "passive_progress"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Polaris_Serenade",
+   "passive": "+30% Progress Speed; 25% chance for Serene; 10% chance to grant +75% Progress at the start of the minigame; Every 72 seconds, the player is given a fish with Quiet and a +3% chance for Shiny/Sparkling; perfect catching a fish reduces the time by 24 seconds."
+  },
+  {
+   "name": "Pool Noodle Rod",
+   "lure_speed": 60,
+   "luck": 60,
+   "control": 0.05,
+   "resilience": 10,
+   "max_kg": 1200,
+   "how_obtained": "Purchasing | 1,000 Sunshells (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Minigame passives (no control change needed): During : * +30% Progress Speed ; While fishing inside the Fischfest 2 event island: * +30% Progress Speed",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Pool_Noodle_Rod",
+   "passive": "15% chance for Splashed; During : * +30% Progress Speed; While fishing inside the Fischfest 2 event island: * +30% Progress Speed"
+  },
+  {
+   "name": "Popsicle Rod",
+   "lure_speed": 100,
+   "luck": 150,
+   "control": 0.0,
+   "resilience": 0,
+   "max_kg": 100,
+   "how_obtained": "Purchasing | 3,000 Shells (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Minigame passives (no control change needed): During : * +50% Progress Speed",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Popsicle_Rod",
+   "passive": "15% chance for Popsicle; During : * +50% Progress Speed"
+  },
+  {
+   "name": "Poseidon Rod",
+   "lure_speed": 75,
+   "luck": 165,
+   "control": 0.2,
+   "resilience": 40,
+   "max_kg": "inf",
+   "how_obtained": "Purchasing | 450,000C$ | Level 200 (Atlantis)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Poseidon_Rod",
+   "passive": "10% chance for King's Blessing; 25% chance to gain 75% of caught fish's base value; Upon catching a King's Blessing fish: 1.75 &ndash; 2.50× Final Fish Weight."
+  },
+  {
+   "name": "Poseidon's Lance",
+   "lure_speed": 85,
+   "luck": 175,
+   "control": 0.0,
+   "resilience": 40,
+   "max_kg": 250000,
+   "how_obtained": "100% Bestiary | 13,000,000C$ | Level 500 (Poseidon's Storm of Floods)",
+   "currently_obtainable": true,
+   "macro_notes": "Impale slash only when fish in the HIGHLIGHTED MIDDLE of the bar (keep fish centred). Waves +22% every 3-10s. Q turns it into a Spear - do not press Q.",
+   "macro_tags": [
+    "centre_zone",
+    "avoid_key_Q"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Poseidon%27s_Lance",
+   "passive": "25% for Tidal Surge; Every 1 second the fish is inside the highlighted middle of the bar, there is a 35% chance to Impale the fish, stunning the fish for 3 seconds and granting +2% Progress.; Every 3-10 seconds, a massive wave of water crashes into the fish granting +22% Progress.; During Rain, the wave interval..."
+  },
+  {
+   "name": "Precision Rod",
+   "lure_speed": 65,
+   "luck": 150,
+   "control": 0.05,
+   "resilience": 25,
+   "max_kg": 12000,
+   "how_obtained": "Crafting | Level 25 (Ancient Archives)",
+   "currently_obtainable": true,
+   "macro_notes": "+40% BAR SPEED while fish is off the bar, -40% while on the bar (asymmetric bar physics).",
+   "macro_tags": [
+    "bar_speed_changes"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Precision_Rod",
+   "passive": "100% chance for Silver upon perfect catching.; +40% bar speed while the fish is off the bar, -40% bar speed while the fish is on the bar."
+  },
+  {
+   "name": "Rainbow Cluster Rod",
+   "lure_speed": 65,
+   "luck": 180,
+   "control": 0.0,
+   "resilience": 25,
+   "max_kg": 50000,
+   "how_obtained": "Purchasing | 250,000C$ (Castaway Cliffs)",
+   "currently_obtainable": true,
+   "macro_notes": "Minigame passives (no control change needed): During Rainbow: * +50% Progress Speed * 35% chance for Rainbow Cluster * 15% chance for Rainbow",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Rainbow_Cluster_Rod",
+   "passive": "20% chance for Rainbow Cluster; 10% chance for Rainbow; During Rainbow: * +50% Progress Speed * 35% chance for Rainbow Cluster * 15% chance for Rainbow"
+  },
+  {
+   "name": "Random Rod",
+   "lure_speed": 80,
+   "luck": 350,
+   "control": 0.1,
+   "resilience": 10,
+   "max_kg": "inf",
+   "how_obtained": "Purchasing | 1−9,999,999C$ | Level 100 (Regionless)",
+   "currently_obtainable": true,
+   "macro_notes": "Each cast randomizes Control -0.3..+0.3, Resilience +-80%, PS -77..+100%. Measure bar width per minigame.",
+   "macro_tags": [
+    "random_control"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Random_Rod",
+   "passive": "50% chance to multiply Final Weight by 2×; 50% chance to multiply Final Weight by 0.5×; 50% chance for Jackpot; 50% chance for Unlucky; Each cast randomizes a boost to stats:; -80% to +80% Resilience; -0.3 to +0.3 Control; -77% to +100% Progress Speed"
+  },
+  {
+   "name": "Rapid Rod",
+   "lure_speed": 89,
+   "luck": 49,
+   "control": 0.0,
+   "resilience": 9,
+   "max_kg": 800,
+   "how_obtained": "Purchasing | 12,000C$ (Roslit Bay)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Rapid_Rod",
+   "passive": "Extremely fast rod that catches fish at record speeds! -it even has racing wings!"
+  },
+  {
+   "name": "Record Breaker",
+   "lure_speed": 70,
+   "luck": 227,
+   "control": 0.22,
+   "resilience": 27,
+   "max_kg": "inf",
+   "how_obtained": "Tryce (Underground Music Venue) [not currently obtainable]",
+   "currently_obtainable": false,
+   "macro_notes": "Timing CHECK 1.5s after start and every 10s: press SPECIAL ACTION KEYBIND (Shift) on time (Crit +15%, Hit +10%); missing/no input within 2.5s = -9% progress and -27% bar movement speed. Locked-In state at 7 energy (+0.05 Control).",
+   "macro_tags": [
+    "special_action_key",
+    "timed_input",
+    "bar_speed_changes"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Record_Breaker",
+   "passive": "50% chance for Rewind; 27% chance for Wired; Activates a check 1.5 seconds after the minigame starts, which can be interacted with by pressing the \"Special Action Keybind\":; A maximum of 7 Flowstate Energy can be reached.; Crit! grants +2 Flowstate Energy and +15% Progress.; Hit! grants +1 Flowstate Energy and +10%..."
+  },
+  {
+   "name": "Reinforced Rod",
+   "lure_speed": 40,
+   "luck": 65,
+   "control": 0.1,
+   "resilience": 15,
+   "max_kg": "inf",
+   "how_obtained": "Purchasing | 20,000C$ (Desolate Deep)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Reinforced_Rod",
+   "passive": "Crafted by a metal stronger than diamond, making it capable of fishing in any harmful liquid"
+  },
+  {
+   "name": "Relic Rod",
+   "lure_speed": 80,
+   "luck": 125,
+   "control": -0.1,
+   "resilience": 35,
+   "max_kg": 250000,
+   "how_obtained": "Purchasing | 8,000C$ (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Relic_Rod",
+   "passive": "A really old rod, found from the tombs of ancient isles, crafted out of ancient bone, but does it hold a mysterious power within it?"
+  },
+  {
+   "name": "Remembrance",
+   "lure_speed": 100,
+   "luck": 300,
+   "control": -0.1,
+   "resilience": 20,
+   "max_kg": "inf",
+   "how_obtained": "Luneth | Level 1000 (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Minigame has a WHITE fish and a DARK fish: dark fish on bar DRAINS progress (-1x / -1.25x). Must keep ONLY the white fish inside the bar. Departed mode: dark fish follows bar at 2x speed; butterflies slow bar 35%.",
+   "macro_tags": [
+    "two_fish",
+    "avoid_fish"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Remembrance",
+   "passive": "50% chance for Fluttering; While using Living mode; +7% Shiny, Sparkling chance.; While using Living mode; 50% chance for Departed; While using Departed mode; +15% Progress Speed; While using Departed mode; +15% True Progress Speed; While using Departed mode; The rod features a mechanic where a white and dark fish..."
+  },
+  {
+   "name": "Requiem",
+   "lure_speed": 120,
+   "luck": 277,
+   "control": 0.1,
+   "resilience": 63,
+   "max_kg": 1500000,
+   "how_obtained": "Crafting | 15,000,000C$ | Level 1000 (Sunken Reliquary)",
+   "currently_obtainable": true,
+   "macro_notes": "Every START and END of an input while fish is on the bar grants +5% progress -> rapid tapping (press/release) while the fish is on the bar is strongly rewarded.",
+   "macro_tags": [
+    "tap_spam_reward"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Requiem",
+   "passive": "20% chance for Husk; Upon catching a Husk fish, activates Arcane Finality:; Multiplies Final Fish Weight by 0.4×.; Grants a duplicate fish with Requies and Final Fish Weight multiplied by 1.6×.; While fishing, every start and end of an input while the fish is on the bar grants +5% Progress.; When catching a..."
+  },
+  {
+   "name": "Resourceful Rod",
+   "lure_speed": 30,
+   "luck": 60,
+   "control": -0.01,
+   "resilience": 10,
+   "max_kg": 1000,
+   "how_obtained": "Crafting | Level 50 (Ancient Archives)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Resourceful_Rod",
+   "passive": "+100% Bait Effectiveness; 60% chance for Bait Preservation"
+  },
+  {
+   "name": "Riptide Rod",
+   "lure_speed": 60,
+   "luck": 100,
+   "control": 0.05,
+   "resilience": 20,
+   "max_kg": 3500,
+   "how_obtained": "Crafting | Level 30 (Ancient Archives)",
+   "currently_obtainable": true,
+   "macro_notes": "Buff after 3 perfect catches.",
+   "macro_tags": [
+    "perfect_catch_bonus"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Riptide_Rod",
+   "passive": "After 3 Perfect Catches, gain 5 Enhanced Casts:; 30% chance to hook a higher-rarity fish; +25% Lure Speed; +10% chance for Tidal; +25% Luck"
+  },
+  {
+   "name": "Rod Of The Depths",
+   "lure_speed": 75,
+   "luck": 130,
+   "control": 0.15,
+   "resilience": 10,
+   "max_kg": 30000,
+   "how_obtained": "Purchasing | 750,000C$ (The Depths)",
+   "currently_obtainable": true,
+   "macro_notes": "Minigame passives (no control change needed): +10% Progress Speed",
+   "macro_tags": [
+    "progress_speed"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Rod_Of_The_Depths",
+   "passive": "30% chance for Abyssal; 15% chance for Hexed; +10% Progress Speed; Every 3 catches, gives an additional fish from the current pool.; 85% chance for an Abyssal fish with 1.35x Weight; 15% chance for an Hexed fish with 0.8x Weight; 10% chance for the additional fish to be an Enchant Relic."
+  },
+  {
+   "name": "Rod Of The Eternal King",
+   "lure_speed": 50,
+   "luck": 160,
+   "control": 0.175,
+   "resilience": 15,
+   "max_kg": 75000,
+   "how_obtained": "Crafting | Level 400 (Ancient Archives)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Rod_Of_The_Eternal_King",
+   "passive": "10% chance for Royal; 60% chance for Greedy; 5% chance after a regular catch and 10% chance after a perfect catch to grant the Royal Escort effect for 3 minutes:; +75% Luck; +25% Progress Speed; +10% chance for Royal; If a reel is snapped, 15% chance to grant a higher-rarity fish"
+  },
+  {
+   "name": "Rod Of The Exalted One",
+   "lure_speed": 55,
+   "luck": 170,
+   "control": 0.15,
+   "resilience": 20,
+   "max_kg": 57000,
+   "how_obtained": "The Keeper's Secret | Level 150 (Regionless)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Rod_Of_The_Exalted_One",
+   "passive": "10× chance to reel in Exalted Relic"
+  },
+  {
+   "name": "Rod Of The Forgotten Fang",
+   "lure_speed": 80,
+   "luck": 175,
+   "control": 0.22,
+   "resilience": 25,
+   "max_kg": 300000,
+   "how_obtained": "Crafting | 500,000C$ | Level 450 (Ancient Archives)",
+   "currently_obtainable": true,
+   "macro_notes": "Megalodon after 3 perfect catches.",
+   "macro_tags": [
+    "perfect_catch_bonus"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Rod_Of_The_Forgotten_Fang",
+   "passive": "35% chance for Tidal; After 3 Perfect Catches, summons a Megalodon to catch a higher-rarity fish with Tidal, boosting its weight by 25-50%."
+  },
+  {
+   "name": "Rod Of The Zenith",
+   "lure_speed": 85,
+   "luck": 145,
+   "control": -0.1,
+   "resilience": 12,
+   "max_kg": "inf",
+   "how_obtained": "Purchasing | 700,000C$ | Level 150 (Abyssal Zenith)",
+   "currently_obtainable": true,
+   "macro_notes": "-0.1 Control. Mastery adds occasional slashes.",
+   "macro_tags": [
+    "slash"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Rod_Of_The_Zenith",
+   "passive": "+20% Fish Weight; +20% Progress Speed; 70% chance for Wrath"
+  },
+  {
+   "name": "Rod Of Time",
+   "lure_speed": 20,
+   "luck": 25,
+   "control": 0.05,
+   "resilience": 20,
+   "max_kg": 2500,
+   "how_obtained": "Crafting (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Rod_Of_Time",
+   "passive": "+25% XP from all fish"
+  },
+  {
+   "name": "Rod of the Cosmos",
+   "lure_speed": 50,
+   "luck": 135,
+   "control": 0.1,
+   "resilience": 10,
+   "max_kg": 10000,
+   "how_obtained": "Meteorologist (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Minigame passives (no control change needed): During Starfall: * 2% chance to reel in Cosmic Relic * +50% Progress Speed",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Rod_of_the_Cosmos",
+   "passive": "15% chance for Nova; 0.1% chance to reel in a Cosmic Relic; During Starfall: * 2% chance to reel in Cosmic Relic * +50% Progress Speed"
+  },
+  {
+   "name": "Rod of the Singularity",
+   "lure_speed": 618,
+   "luck": 287,
+   "control": 0.08,
+   "resilience": 28,
+   "max_kg": "inf",
+   "how_obtained": "Merlin (Astral Observatory)",
+   "currently_obtainable": true,
+   "macro_notes": "Control bar STARTS IN A RANDOM SPOT. While fish inside bar: bar movement speed -90% (bar nearly frozen); while fish outside: bar speed +50% and Resilience -inf (fish moves wildly). Very different bar physics.",
+   "macro_tags": [
+    "random_bar_start",
+    "bar_speed_changes"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Rod_of_the_Singularity",
+   "passive": "25.92% chance for Nova; 20% chance for Umbra; 18.54% chance for Singularity; When catching a Singularity or Umbra Fish, multiplies Final Fish Weight by 1.286×.; The Control Bar is located in a random spot at the start of the minigame.; While the fish is inside the Control Bar: * Grants +1% Forced Progress Speed per..."
+  },
+  {
+   "name": "Rose Rend",
+   "lure_speed": 85,
+   "luck": 115,
+   "control": 0.15,
+   "resilience": 15,
+   "max_kg": 100000,
+   "how_obtained": "Merchandise (Limited)",
+   "currently_obtainable": true,
+   "macro_notes": "Minigame passives (no control change needed): +15% Progress Speed",
+   "macro_tags": [
+    "progress_speed"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Rose_Rend",
+   "passive": "+15% Progress Speed"
+  },
+  {
+   "name": "Rose Rod",
+   "lure_speed": 70,
+   "luck": 65,
+   "control": 0.14,
+   "resilience": 2,
+   "max_kg": 15000,
+   "how_obtained": "Purchasing | 2,140 Chocolates (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Movement slashes; random 2.5s stuns; fully freezes fish after 65% progress.",
+   "macro_tags": [
+    "slash",
+    "fish_freeze"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Rose_Rod",
+   "passive": "30% chance for Rose; 80% chance per fish movement to slash for +1% Progress, stunning the fish for 0.35 seconds.; 10% chance every 0.8 seconds to stun the fish for 2.5 seconds; Fully freezes fish after reaching 65% Progress."
+  },
+  {
+   "name": "Ruinous Oath",
+   "lure_speed": 95,
+   "luck": 300,
+   "control": 0.08,
+   "resilience": 25,
+   "max_kg": "inf",
+   "how_obtained": "100% Sparkling/Shiny Bestiary | 5,000,000C$ | Level 750 (Crimson Cavern)",
+   "currently_obtainable": true,
+   "macro_notes": "15% chance +60% start progress. During perfect catch the CONTROL BAR GRADUALLY SHRINKS while Forced PS rises; ramping slashes.",
+   "macro_tags": [
+    "control_changes",
+    "perfect_catch_bonus"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Ruinous_Oath",
+   "passive": "25% chance for Mastered; 5% chance for slashes, that fill up 2% Progress with no stun, every 0.25 seconds. Chances for slashes increase by 8% every second.; Each slash has a 0.6 seconds cooldown upon activating, meaning that slashes can occur at most once every 0.6 seconds.; 15% chance to grant +60% Progress at the..."
+  },
+  {
+   "name": "SOULREAPER",
+   "lure_speed": 999.999,
+   "luck": 288.88,
+   "control": 0.177,
+   "resilience": 16.66,
+   "max_kg": "inf",
+   "how_obtained": "Reaper | Level 1000 (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Interval slashes (35%/0.5s, +3%); +33% PS.",
+   "macro_tags": [
+    "slash"
+   ],
+   "wiki": "https://fischipedia.org/wiki/SOULREAPER",
+   "passive": "+25% Fish Weight; 50% chance for Paranormal; +3% chance for Shiny; +3% chance for Sparkling; 35% chance every 0.5 seconds for slashes that grant +3% Progress and stun the fish for 0.1 seconds.; +33% Progress Speed; If a Paranormal Fish is hooked while the passive is active, multiplies Final Fish Weight by 1.5×.;..."
+  },
+  {
+   "name": "Sand Castle Caster",
+   "lure_speed": 70,
+   "luck": 100,
+   "control": 0.05,
+   "resilience": 20,
+   "max_kg": 6000,
+   "how_obtained": "Crafting | 5,000 Sunshells | Level 50 (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Charge Meter: HOLD input to charge; at 100% the fish is FULLY FROZEN.",
+   "macro_tags": [
+    "hold_charge_meter",
+    "fish_freeze"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Sand_Castle_Caster",
+   "passive": "20% chance for Sandy; While fishing, there will be a visible \"Charge Meter\" above the fishing bar:; Holding an input will cause the Charge Meter to accumulate Charge.; Upon reaching 100% Charge Meter, fully freezes the fish and applies Sand Castled."
+  },
+  {
+   "name": "Sanguine Spire",
+   "lure_speed": 100,
+   "luck": 100,
+   "control": 0.125,
+   "resilience": 25,
+   "max_kg": "inf",
+   "how_obtained": "CORRUPTION Admin Event | 10,000,000C$ (Limited)",
+   "currently_obtainable": true,
+   "macro_notes": "Movement slashes; +30% PS.",
+   "macro_tags": [
+    "slash"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Sanguine_Spire",
+   "passive": "+30% Progress Speed; 30% chance for Sanguine; 25% chance per fish movement to slash for +2% progress, stunning the fish for 0.35 seconds."
+  },
+  {
+   "name": "Santa's Miracle Rod",
+   "lure_speed": 125,
+   "luck": 125,
+   "control": 0.25,
+   "resilience": 25,
+   "max_kg": "inf",
+   "how_obtained": "Santa (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Falling presents across the bar: catch with the bar for +10%.",
+   "macro_tags": [
+    "collectibles"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Santa%27s_Miracle_Rod",
+   "passive": "20% chance for Santa; 3.3% chance for Merry; 3.3% chance for Gingerbread; 3.3% chance for Peppermint; 10% chance to gift the fish caught to all players in the server.; Presents will begin falling across the fishing bar:; Catching the Falling Presents with the fishing bar will grant +10% Progress."
+  },
+  {
+   "name": "Santa's Wishkeeper",
+   "lure_speed": 125,
+   "luck": 255,
+   "control": 0.2,
+   "resilience": 25,
+   "max_kg": "inf",
+   "how_obtained": "Santa (Limited)",
+   "currently_obtainable": true,
+   "macro_notes": "HOLDING input squeezes the Control Bar (up to 3.5s) releasing presents; on release they rain down (+5% on bar).",
+   "macro_tags": [
+    "hold_mechanic",
+    "control_changes"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Santa%27s_Wishkeeper",
+   "passive": "35% chance for Wonderstruck; 10% chance for Miraculous; +10% Progress Speed; Fischmas Enchantments are 50% stronger; While fishing, holding an input causes the Control Bar to become squeezed for up to 3.5 seconds; A Present is released after 0.5 seconds, up to 7 Presents; Releasing the input causes the Presents to..."
+  },
+  {
+   "name": "Scalding Hook",
+   "lure_speed": 82,
+   "luck": 180,
+   "control": 0.12,
+   "resilience": 30,
+   "max_kg": 400000,
+   "how_obtained": "Vesper of the Deep (The Deep)",
+   "currently_obtainable": true,
+   "macro_notes": "Forced PS +6%/s while fish in bar (cap +35%), -6%/s outside.",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Scalding_Hook",
+   "passive": "+1.7% chance for Scalded for every % of Forced Progress Speed.; Totals to 59.5% when at +35% Forced Progress Speed cap.; +0.5% chance for Sparkling for every % of Forced Progress Speed.; Totals to 17.5% when at +35% Forced Progress Speed cap.; +20% Progress Speed.; +6%/s Forced Progress Speed while the fish is in..."
+  },
+  {
+   "name": "Scarlet Ravager",
+   "lure_speed": 90,
+   "luck": 125,
+   "control": 0.2,
+   "resilience": 20,
+   "max_kg": 125000,
+   "how_obtained": "Merchandise (Limited)",
+   "currently_obtainable": true,
+   "macro_notes": "Minigame passives (no control change needed): +20% Progress Speed",
+   "macro_tags": [
+    "progress_speed"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Scarlet_Ravager",
+   "passive": "+20% Progress Speed"
+  },
+  {
+   "name": "Scarlet Spincaster Rod",
+   "lure_speed": 50,
+   "luck": 170,
+   "control": -0.2,
+   "resilience": 150,
+   "max_kg": 250000,
+   "how_obtained": "Crafting | 15,000C$ | Level 100 (Crimson Cavern)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Scarlet_Spincaster_Rod",
+   "passive": "30% chance for Crimson"
+  },
+  {
+   "name": "Scavenger Rod",
+   "lure_speed": 75,
+   "luck": 100,
+   "control": 0.1,
+   "resilience": 20,
+   "max_kg": 75000,
+   "how_obtained": "Dr. Crookspine (Astral Observatory)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Scavenger_Rod",
+   "passive": "3× chance for Rare Finds; 40% chance for Scavenged"
+  },
+  {
+   "name": "Scurvy Rod",
+   "lure_speed": 25,
+   "luck": 50,
+   "control": 0.0,
+   "resilience": 15,
+   "max_kg": 2000,
+   "how_obtained": "Purchasing | 40,000C$ (Forsaken Shores)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Scurvy_Rod",
+   "passive": "+7.5% Fish Weight and Progress Speed while fishing at Forsaken Shores.; +7.5% Fish Weight and Progress Speed while is equipped.; 15% chance for Greedy"
+  },
+  {
+   "name": "Seasons Rod",
+   "lure_speed": 50,
+   "luck": 100,
+   "control": 0.03,
+   "resilience": 20,
+   "max_kg": 8000,
+   "how_obtained": "Crafting | Level 40 (Ancient Archives)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Seasons_Rod",
+   "passive": "100% chance for Seasonal * : 3.5× Value * : +25% Size * : 4× Value * : 2.5× Value; Depending on current Season, receive the following:; +40% luck for fish preferring current season"
+  },
+  {
+   "name": "Seraphic Rod",
+   "lure_speed": 100,
+   "luck": 225,
+   "control": 0.25,
+   "resilience": 20,
+   "max_kg": "inf",
+   "how_obtained": "Leveling Up | Level 1000 (Regionless)",
+   "currently_obtainable": true,
+   "macro_notes": "Minigame passives (no control change needed): +8% Forced Progress Speed ; Grants +40% progress over 3 seconds at the start of the minigame",
+   "macro_tags": [
+    "passive_progress",
+    "progress_speed"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Seraphic_Rod",
+   "passive": "35% chance for Blessed; 10% chance for Heavenly; +8% Forced Progress Speed; Grants +40% progress over 3 seconds at the start of the minigame"
+  },
+  {
+   "name": "Shady Rod",
+   "lure_speed": 85,
+   "luck": 350,
+   "control": 0.08,
+   "resilience": 40,
+   "max_kg": "inf",
+   "how_obtained": "Purchasing | 4,000S$ (The Shady Bazaar)",
+   "currently_obtainable": true,
+   "macro_notes": "Minigame passives (no control change needed): +20% Progress Speed",
+   "macro_tags": [
+    "progress_speed"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Shady_Rod",
+   "passive": "35% chance for Shady; +20% Progress Speed"
+  },
+  {
+   "name": "Shamrock Rod",
+   "lure_speed": 25,
+   "luck": 250,
+   "control": 0.15,
+   "resilience": 10,
+   "max_kg": 50000,
+   "how_obtained": "Clover McRich (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Shamrock_Rod",
+   "passive": "10% chance for Clover"
+  },
+  {
+   "name": "Silly Fun Happy Rod",
+   "lure_speed": "inf",
+   "luck": 200,
+   "control": -0.01,
+   "resilience": "inf",
+   "max_kg": "inf",
+   "how_obtained": "Silly Clown (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "One of 5 gimmicks every reel: SPINNING BAR, RANDOM erratic bar movement, fake Nessie catch notifications, Golden Freddy JUMPSCARE after minigame, or 'Bossfight' (Control set to -0.29). Loses progress extremely fast when fish leaves bar. Pixel macros will struggle.",
+   "macro_tags": [
+    "chaotic_minigame",
+    "control_changes"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Silly_Fun_Happy_Rod",
+   "passive": "50% chance for Honked; +50% Progress Speed; +50% Forced Progress Speed; Loses progression extremely fast when the fish gets out of the fishing bar; When fishing, one of 5 minigames are guaranteed to happen:; Spinning Bar: The player's fishing bar will continuously spin.; Random Movement: The player's fishing bar..."
+  },
+  {
+   "name": "Smurf Rod",
+   "lure_speed": 15,
+   "luck": 80,
+   "control": 0.1,
+   "resilience": 10,
+   "max_kg": 200,
+   "how_obtained": "Smurfette (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Smurf_Rod",
+   "passive": "10% chance for Smurf"
+  },
+  {
+   "name": "Snowman Rod",
+   "lure_speed": 80,
+   "luck": 90,
+   "control": 0.05,
+   "resilience": 20,
+   "max_kg": 8000,
+   "how_obtained": "Purchasing | 2,500 Peppermints (Limited)",
+   "currently_obtainable": true,
+   "macro_notes": "Charge Meter: HOLD input 8s to build a snowman -> fish fully frozen, +25% progress (disables slashes).",
+   "macro_tags": [
+    "hold_charge_meter",
+    "fish_freeze"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Snowman_Rod",
+   "passive": "While fishing, there will be a visible \"Charge Meter\" above the fishing bar:; Holding an input will cause the Charge Meter to accumulate Charge.; The Charge Meter takes 8 seconds to charge, and a snowman is built.; Upon reaching 100% Charge Meter: * Fully freezes the fish * 100% chance for Snowman * Disables..."
+  },
+  {
+   "name": "Soulseamed Felina",
+   "lure_speed": 333,
+   "luck": 275,
+   "control": 0.0,
+   "resilience": 55,
+   "max_kg": "inf",
+   "how_obtained": "Felina | Level 1000 (Underground Music Venue)",
+   "currently_obtainable": true,
+   "macro_notes": "9 stitches across the bar snap periodically (-4% each); hold the control bar over a snapped stitch 1s to repair (+10%).",
+   "macro_tags": [
+    "collectibles"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Soulseamed_Felina",
+   "passive": "+33% Fish Weight; +25% Progress Speed; +5% Forced Progress Speed; Natural Progress Loss is reduced by 15%; 33% chance for Seamphonic; 55% chance for Stitched; +3.3% chance for Shiny; +3.3% chance for Sparkling; Upon reeling in a fish, 9 Stitches will lay across the fishing bar:; Each stitch snaps at an interval of..."
+  },
+  {
+   "name": "Sovereign Doombringer",
+   "lure_speed": 65,
+   "luck": 150,
+   "control": 0.15,
+   "resilience": 10,
+   "max_kg": "inf",
+   "how_obtained": "Awarded to Official Content Creators who promoted the Northern Expedition update (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "+30% start progress.",
+   "macro_tags": [
+    "passive_progress"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Sovereign_Doombringer",
+   "passive": "Grants +30% Progress at the start of the minigame."
+  },
+  {
+   "name": "Spirit of the Forest",
+   "lure_speed": 40,
+   "luck": 70,
+   "control": -0.02,
+   "resilience": 10,
+   "max_kg": "inf",
+   "how_obtained": "Thalor Virewood (Everturn Forest)",
+   "currently_obtainable": true,
+   "macro_notes": "Autumn spirit levels add up to +0.15 Control; maxed spirits add slashes.",
+   "macro_tags": [
+    "control_changes"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Spirit_of_the_Forest",
+   "passive": "5% chance for Forest Spirit; 5% chance on every catch to level up a Spirit matching the current season. At night, each Spirit has a 50% chance to level up Nightly Spirit instead if not maxed out. Spirits give different boosts depending on what type they are:; : +2 Resilience Each Level (+30 Max); : +4 Lure Speed..."
+  },
+  {
+   "name": "Spiritbinder",
+   "lure_speed": 90,
+   "luck": 125,
+   "control": 0.03,
+   "resilience": 5,
+   "max_kg": 150000,
+   "how_obtained": "Crafting | 500,000C$ | Level 500 (Ancient Archives)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Spiritbinder",
+   "passive": "10% chance for Spirit; 90% chance for Translucent; 30% chance to duplicate caught fish with Spirit; 5% chance every catch to gain the highest rarity fish from current pool with a +25% weight boost and Spirit as an additional catch.; Every 60 seconds gain random fish from current pool with Spirit Mutation."
+  },
+  {
+   "name": "Splitbranch Twig",
+   "lure_speed": 85,
+   "luck": 100,
+   "control": -0.1,
+   "resilience": 45,
+   "max_kg": 10000,
+   "how_obtained": "Purchasing | 25,000C$ (Everturn Forest)",
+   "currently_obtainable": true,
+   "macro_notes": "Each hook shows 2 FISH TO PICK FROM for 5s (a choice UI pops up before/at hook - macro must click one or wait).",
+   "macro_tags": [
+    "choice_popup"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Splitbranch_Twig",
+   "passive": "35% chance for Rotting.; Each hook will display 2 fish to pick from for 5 seconds.; Perfect catches at Night will grant both fish."
+  },
+  {
+   "name": "Spooky Rod",
+   "lure_speed": 75,
+   "luck": 66,
+   "control": 0.2,
+   "resilience": -10,
+   "max_kg": 150000,
+   "how_obtained": "Witch (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "50%/s chance +4% progress & 1s stun.",
+   "macro_tags": [
+    "passive_progress"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Spooky_Rod",
+   "passive": "10% chance for Frightful; 10% chance for Spooky; 10% chance for Eerie; +5% Progress Speed; Every second, 50% chance to grant +4% Progress, stunning the fish for 1 second"
+  },
+  {
+   "name": "Starshell Rod",
+   "lure_speed": 85,
+   "luck": 180,
+   "control": 0.1,
+   "resilience": 25,
+   "max_kg": "inf",
+   "how_obtained": "Captain Conch (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Shells fall every 4s (+6% if grabbed by bar). A wave on top of the bar pushes the fish sideways.",
+   "macro_tags": [
+    "collectibles",
+    "fish_pushed"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Starshell_Rod",
+   "passive": "20% chance for Starshell; 4% chance for Beached; 3% chance for Tropical; 3% chance for Paradise; Shells fall every 4 seconds, grabbing one grants +6% Progress.; A wave will appear on top of the bar; This wave pushes the fish to the side its facing, this will only happen once every 2 \"sweeps\"; 5% chance when..."
+  },
+  {
+   "name": "Steady Rod",
+   "lure_speed": -60,
+   "luck": 35,
+   "control": 0.1,
+   "resilience": 45,
+   "max_kg": 250000,
+   "how_obtained": "Purchasing | 7,000C$ (Roslit Bay)",
+   "currently_obtainable": true,
+   "macro_notes": "SHAKE MODIFIER: DOUBLE shake button size and 2x shake effectiveness (fewer shakes needed, bigger click target).",
+   "macro_tags": [
+    "shake_button_size",
+    "shake_effectiveness"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Steady_Rod",
+   "passive": "Double shake button size; 2× Shake Button effectiveness"
+  },
+  {
+   "name": "Steampunk Rod",
+   "lure_speed": 75,
+   "luck": 90,
+   "control": 0.1,
+   "resilience": 30,
+   "max_kg": "inf",
+   "how_obtained": "Rivet (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Kinetic Meter released by pressing LEFT+RIGHT CLICK together (or LT+RT) -> 60s buff incl. GUARANTEED PERFECT CASTS, +30% Resilience. Interval slashes.",
+   "macro_tags": [
+    "manual_activation",
+    "perfect_cast_bonus",
+    "slash"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Steampunk_Rod",
+   "passive": "25% chance for Clockwork; Slashes fish every 1-5 seconds for +5% Progress.; +10% Progress Speed; Each catch affects the Kinetic Meter; +10% per perfect cast; +20% per catch; +20% per perfect catch; -20% per reel snapped; The Kinetic Meter can be released by pressing lclick and rclick or LT and RT to grant the..."
+  },
+  {
+   "name": "Stellarwave Melody",
+   "lure_speed": 88,
+   "luck": 244,
+   "control": 0.1,
+   "resilience": 30,
+   "max_kg": "inf",
+   "how_obtained": "Lyren (Astral Observatory)",
+   "currently_obtainable": true,
+   "macro_notes": "'Zodiac Wheel': 12 signs appear above and ON the bar; selecting signs in order (Aries..Pisces) gives +2% each; +0.3 Control during zodiac minigame. Effectively a secondary selection mini-game.",
+   "macro_tags": [
+    "zone_select",
+    "control_changes"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Stellarwave_Melody",
+   "passive": "25% chance for Aurora; 18.8% chance for Melody; 8.8% chance for Synth; 5% chance for Sparkling; Upon catching a fish, activates Zodiac Wheel:; 12 Zodiac Signs will appear above and on the fishing bar.; The Zodiac Signs above the fishing bar has the next specific order:; Aries, Taurus, Gemini, Cancer, Leo, Virgo,..."
+  },
+  {
+   "name": "Stone Hammer",
+   "lure_speed": 100,
+   "luck": 100,
+   "control": 0.5,
+   "resilience": 0,
+   "max_kg": "inf",
+   "how_obtained": "Code (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Stone_Hammer",
+   "passive": "i think nick dropped this... [things are happening soon 😈]"
+  },
+  {
+   "name": "Stone Rod",
+   "lure_speed": -5,
+   "luck": 40,
+   "control": 0.2,
+   "resilience": 50,
+   "max_kg": 50000,
+   "how_obtained": "Purchasing | 2,000C$ (Ancient Isle)",
+   "currently_obtainable": true,
+   "macro_notes": "-30% CONTROL BAR MOVEMENT SPEED (sluggish bar - hold longer).",
+   "macro_tags": [
+    "bar_speed_changes"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Stone_Rod",
+   "passive": "100% chance for Stone; -30% Control Bar Movement Speed"
+  },
+  {
+   "name": "Summit Rod",
+   "lure_speed": 45,
+   "luck": 75,
+   "control": 0.25,
+   "resilience": 15,
+   "max_kg": 200000,
+   "how_obtained": "Purchasing | 500,000C$ (Cryogenic Canal)",
+   "currently_obtainable": true,
+   "macro_notes": "Minigame passives (no control change needed): +10% Progress Speed",
+   "macro_tags": [
+    "progress_speed"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Summit_Rod",
+   "passive": "40% chance for Frozen; 20% chance for Sleet; 15% chance for Blighted; +10% Progress Speed"
+  },
+  {
+   "name": "Sunken Rod",
+   "lure_speed": 50,
+   "luck": 150,
+   "control": 0.15,
+   "resilience": 15,
+   "max_kg": 25000,
+   "how_obtained": "Treasure Hunting (Ocean)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Sunken_Rod",
+   "passive": "25% chance for Treasure Map every 10 catches; Guaranteed Treasure Map every 230 catches; 8% chance for Sunken"
+  },
+  {
+   "name": "Superstar Rod",
+   "lure_speed": 50,
+   "luck": 70,
+   "control": 0.1,
+   "resilience": 15,
+   "max_kg": 10000,
+   "how_obtained": "Walmart Discovered Pass | 199 (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Superstar_Rod",
+   "passive": "It glows with unmatched shopping energy!"
+  },
+  {
+   "name": "Sweet-Stinger",
+   "lure_speed": 180,
+   "luck": 172,
+   "control": 0.14,
+   "resilience": -10,
+   "max_kg": "inf",
+   "how_obtained": "100% Bestiary | 150,000C$ (Nectar Den)",
+   "currently_obtainable": true,
+   "macro_notes": "Triple slashes on movement (2% each).",
+   "macro_tags": [
+    "slash"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Sweet-Stinger",
+   "passive": "30% chance for Honey; 25% chance per movement to unleash 3 slashes (0.15s interval) each granting 2% Progress and stunning the fish for 0.05 seconds, with a 2 second cooldown.; +15% Progress Speed while fishing in honey; Every 45-90 seconds, bees give player a Comb Cluster, 3-5 Nectar and 1 minute of Pollinated.;..."
+  },
+  {
+   "name": "Sword of Darkness",
+   "lure_speed": 250,
+   "luck": 250,
+   "control": -0.17,
+   "resilience": -50,
+   "max_kg": 1000000,
+   "how_obtained": "Silver Scalper | 50,000,000C$ (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Movement slashes; stacking PS buff.",
+   "macro_tags": [
+    "slash"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Sword_of_Darkness",
+   "passive": "25% chance per fish movement to slash for 3% progress, stunning the fish for 0.35 seconds; Catching a fish will grant the Darkness effect for 30 seconds:; +10% Progress Speed; 5% chance for Darkness; Catching a fish while the Darkness effect is active will grant the Darkness effect for 30 seconds:; +20% Progress..."
+  },
+  {
+   "name": "Sword of Light",
+   "lure_speed": 200,
+   "luck": 250,
+   "control": 0.17,
+   "resilience": 50,
+   "max_kg": 1000000,
+   "how_obtained": "Silver Scalper | 17,500,000C$ | Level 100 (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Movement slashes; perfect catches stack Forced PS buff.",
+   "macro_tags": [
+    "slash",
+    "perfect_catch_bonus"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Sword_of_Light",
+   "passive": "70% chance per fish movement to slash for 3% progress, stunning the fish for 0.1 seconds.; Perfect Catching a fish will grant the Light effect for 30 seconds:; +5% Forced Progress Speed; 5% chance for Light; Perfect Catching a fish while the Light effect is active will grant the Light effect for 30 seconds:; +10%..."
+  },
+  {
+   "name": "Tempest Rod",
+   "lure_speed": 90,
+   "luck": 120,
+   "control": 0.15,
+   "resilience": 40,
+   "max_kg": 120000,
+   "how_obtained": "Purchasing | 100,000C$ | Level 120 (Atlantis)",
+   "currently_obtainable": true,
+   "macro_notes": "Minigame passives (no control change needed): +30% Progress Speed",
+   "macro_tags": [
+    "progress_speed"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Tempest_Rod",
+   "passive": "10% chance for Electric; +30% Progress Speed"
+  },
+  {
+   "name": "Terrotrapper",
+   "lure_speed": 82,
+   "luck": 210,
+   "control": 0.05,
+   "resilience": 47,
+   "max_kg": "inf",
+   "how_obtained": "Crafting | 100,000C$ | Level 200 (Drylands)",
+   "currently_obtainable": true,
+   "macro_notes": "Slash every 10-20s.",
+   "macro_tags": [
+    "slash"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Terrotrapper",
+   "passive": "15% chance for Photical; 40% chance for Terro; Every 10-20 seconds Slash for +10-15% progress; Less Fish Weight and Rarity grants more progress; +20% Progress Speed; Perfect Catches grant a 1.5× Weight Boost"
+  },
+  {
+   "name": "Test Rod",
+   "lure_speed": 150,
+   "luck": 150,
+   "control": 0.15,
+   "resilience": 15,
+   "max_kg": 150000,
+   "how_obtained": "Buildaroo (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Test_Rod",
+   "passive": "5% Chance for Lightning"
+  },
+  {
+   "name": "Thalassar's Ruin",
+   "lure_speed": 200,
+   "luck": 250,
+   "control": -0.2,
+   "resilience": -75,
+   "max_kg": "inf",
+   "how_obtained": "Purchasing | 14,500,000C$ (Tidefall)",
+   "currently_obtainable": true,
+   "macro_notes": "-25% PS; movement slashes 80% for +1%.",
+   "macro_tags": [
+    "slash",
+    "slow_reel"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Thalassar%27s_Ruin",
+   "passive": "-25% Progress Speed; 30% chance for Ocean's Ruin; 80% chance per fish movement to slash for +1% progress, stunning the fish for 0.35 seconds; Every 25 seconds spent catching a fish will grant the player 1 extra fish with a 90% chance for Forgotten or 10% chance for Ocean's Ruin to be applied to it."
+  },
+  {
+   "name": "The Boom Ball",
+   "lure_speed": 0,
+   "luck": 0,
+   "control": 0.5,
+   "resilience": -500,
+   "max_kg": 500000000,
+   "how_obtained": "Purchasing | 50,000C$ (Desolate Deep)",
+   "currently_obtainable": true,
+   "macro_notes": "Minigame passives (no control change needed): While catching Exploded fish: * +100% Progress Speed",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/The_Boom_Ball",
+   "passive": "50% chance for Exploded; While catching Exploded fish: * +100% Progress Speed"
+  },
+  {
+   "name": "The Lost Rod",
+   "lure_speed": 65,
+   "luck": 140,
+   "control": 0.08,
+   "resilience": 20,
+   "max_kg": 55000,
+   "how_obtained": "Crafting | Level 100 (Ancient Archives)",
+   "currently_obtainable": true,
+   "macro_notes": "36% Lost mutation after perfect catch.",
+   "macro_tags": [
+    "perfect_catch_bonus"
+   ],
+   "wiki": "https://fischipedia.org/wiki/The_Lost_Rod",
+   "passive": "36% chance after a Perfect Catch:; 100% chance for Lost"
+  },
+  {
+   "name": "Tidal Wave Rod",
+   "lure_speed": 50,
+   "luck": 65,
+   "control": 0.1,
+   "resilience": 20,
+   "max_kg": 8500,
+   "how_obtained": "Barnacle Bill (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Tidal_Wave_Rod",
+   "passive": "20% chance for Beachy; 5% chance for Summer"
+  },
+  {
+   "name": "Tidemourner",
+   "lure_speed": 50,
+   "luck": 250,
+   "control": 0.4,
+   "resilience": 0,
+   "max_kg": "inf",
+   "how_obtained": "Crafting | 1,200,000C$ | Level 200 (Tidefall)",
+   "currently_obtainable": true,
+   "macro_notes": "Start progress up to +25% scaling with CAST POWER; perfect casts 50% chance to stun fish 5s. Fish on bar 5s -> hammer slam.",
+   "macro_tags": [
+    "cast_power_scaling",
+    "perfect_cast_bonus"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Tidemourner",
+   "passive": "35% chance for Mourned; Grants up to +25% Progress at the start of the minigame, scaling with Cast Power.; Perfect Casts have a 50% Chance to Stun the Fish for 5 seconds.; If the fish stays on the Fishing Bar for 5 Seconds, a Hammer will slam the fish:; Stuns the fish for 2 seconds.; Grants +8% Progress.; Goes on a..."
+  },
+  {
+   "name": "Tiki Rod",
+   "lure_speed": 65,
+   "luck": 90,
+   "control": 0.05,
+   "resilience": 15,
+   "max_kg": 4000,
+   "how_obtained": "Bonfire Blake (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Tiki Mask fixed in the middle of the minigame: +15% when fish passes under it.",
+   "macro_tags": [
+    "extra_objects"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Tiki_Rod",
+   "passive": "+30% Fish Weight; 30% chance for Tiki; A Tiki Mask is present in the middle of the minigame:; Grants +15% Progress when the reeled in fish passes under it."
+  },
+  {
+   "name": "Titanium Rod",
+   "lure_speed": 100,
+   "luck": 180,
+   "control": 0.3,
+   "resilience": 75,
+   "max_kg": "inf",
+   "how_obtained": "Crafting | 200,000C$ | Level 250 (The Deep)",
+   "currently_obtainable": true,
+   "macro_notes": "Interval slashes while fish in bar; +30% PS.",
+   "macro_tags": [
+    "slash"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Titanium_Rod",
+   "passive": "75% chance for Silver; 25% chance for Titanium; While the fish is within the bar, every 0.5 seconds 35% chance to slash for 5% Progress, stunning the fish for 0.15 seconds.; +30% Progress Speed"
+  },
+  {
+   "name": "Toxic Spire Rod",
+   "lure_speed": 87,
+   "luck": 248,
+   "control": 0.3,
+   "resilience": -20,
+   "max_kg": 100000,
+   "how_obtained": "Crafting | 170,000C$ | Level 90 (Lost Jungle)",
+   "currently_obtainable": true,
+   "macro_notes": "Vs Toxic fish: +70% PS and fish movement slowed 5x.",
+   "macro_tags": [
+    "fish_speed_changes"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Toxic_Spire_Rod",
+   "passive": "25% chance for Toxic; +20% Progress Speed; When Toxic fish is hooked, grant +70% Progress Speed and slow down fish movement by 5×"
+  },
+  {
+   "name": "Toxinburst Rod",
+   "lure_speed": 83,
+   "luck": 85,
+   "control": -0.02,
+   "resilience": 30,
+   "max_kg": 125000,
+   "how_obtained": "Crafting | 185,000C$ | Level 325 (Toxic Grove)",
+   "currently_obtainable": true,
+   "macro_notes": "Poison bursts +4% every 1-2s.",
+   "macro_tags": [
+    "passive_progress"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Toxinburst_Rod",
+   "passive": "35% chance for Noxious; 15% chance for Toxic; +1 Fungus every 20-40 seconds. The fungi last for 3 seconds, and have a 20% chance to explode and grant 2-3 Noxious fish before disappearing.; Every 1-2 seconds poisonous bursts occur, increasing progress by +4%.; Upon catching a fish, grants the Propagation Effect for..."
+  },
+  {
+   "name": "Training Rod",
+   "lure_speed": 10,
+   "luck": -70,
+   "control": 0.2,
+   "resilience": 20,
+   "max_kg": 9,
+   "how_obtained": "Purchasing | 300C$ (Moosewood)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Training_Rod",
+   "passive": "Handy fishing rod for honing your fishing skills. Remember, stay calm."
+  },
+  {
+   "name": "Tranquility Rod",
+   "lure_speed": 65,
+   "luck": 100,
+   "control": 0.15,
+   "resilience": 30,
+   "max_kg": 8000,
+   "how_obtained": "Sprout (Regionless)",
+   "currently_obtainable": true,
+   "macro_notes": "REPLACES the reeling minigame with a 4-LANE VERTICAL RHYTHM GAME (notes fall; hit keys on time). Standard bar macro will NOT work - needs a dedicated rhythm/lane detector. Some fish modify note speed, hide notes, lock lanes.",
+   "macro_tags": [
+    "alt_minigame_rhythm"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Tranquility_Rod",
+   "passive": "15% chance for Spirit; This rod replaces the regular reeling minigame with a 4 lane vertical-scrolling rhythm game. Gain progress by timing your key presses as the notes fall down, advance progress by successfully hitting notes.; There is normally a 1% chance to encounter a special chart, which have pre-mapped note..."
+  },
+  {
+   "name": "Treasure Rod",
+   "lure_speed": 70,
+   "luck": 130,
+   "control": 0.12,
+   "resilience": 5,
+   "max_kg": 10000,
+   "how_obtained": "Purchasing | 50,000C$ (Treasure Island)",
+   "currently_obtainable": true,
+   "macro_notes": "Minigame passives (no control change needed): +15% Progress Speed",
+   "macro_tags": [
+    "progress_speed"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Treasure_Rod",
+   "passive": "30% chance for Gemstone; +15% Progress Speed; Gives 1,500 C$ after catching a Gemstone fish"
+  },
+  {
+   "name": "Trident Rod",
+   "lure_speed": 35,
+   "luck": 150,
+   "control": 0.05,
+   "resilience": 0,
+   "max_kg": 6000,
+   "how_obtained": "Purchasing | 150,000C$ (Desolate Deep)",
+   "currently_obtainable": true,
+   "macro_notes": "Movement slashes 25% for +6%.",
+   "macro_tags": [
+    "slash"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Trident_Rod",
+   "passive": "30% chance for Atlantean; 25% chance per fish movement to slash for +6% progress, stunning the fish for 0.35 seconds."
+  },
+  {
+   "name": "Tryhard Rod",
+   "lure_speed": 80,
+   "luck": 399,
+   "control": -0.37,
+   "resilience": -500,
+   "max_kg": 999999999999999,
+   "how_obtained": "RoRed | Level 999 (Roslit Volcano)",
+   "currently_obtainable": true,
+   "macro_notes": "+165% PS / +135% Forced PS but very low Control (tiny bar) - hard to keep the fish; enchant with Controlled/Herculean.",
+   "macro_tags": [
+    "fast_reel",
+    "low_control"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Tryhard_Rod",
+   "passive": "100% chance for Tryhard; +165% Progress Speed; +135% Forced Progress Speed"
+  },
+  {
+   "name": "Turkey-Leg Line",
+   "lure_speed": 126,
+   "luck": 288,
+   "control": 0.126,
+   "resilience": 126,
+   "max_kg": 100000,
+   "how_obtained": "Pilgrim (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Autumn leaves fall every 3s - collected when the control bar passes over (+2%). +20% start progress.",
+   "macro_tags": [
+    "collectibles"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Turkey-Leg_Line",
+   "passive": "+11.26% Fish Weight; 25% chance for Thankful; Grants +20% Progress at the start of the minigame.; +26% Progress Speed; Every 3 seconds an Autumn Leaf will fall on the minigame.; A leaf is collected when the Control Bar passes over.; Leaves that are not collected fade after 1.5 seconds.; +2% Progress per leaf..."
+  },
+  {
+   "name": "Upside-Down Rod",
+   "lure_speed": 0,
+   "luck": 0,
+   "control": 0.0,
+   "resilience": 0,
+   "max_kg": 10.4,
+   "how_obtained": "Silver Scalper | 15,000C$ (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Upside-Down_Rod",
+   "passive": "100% chance for Upside-Down"
+  },
+  {
+   "name": "Verdant Oath",
+   "lure_speed": 95,
+   "luck": 300,
+   "control": 0.1,
+   "resilience": 75,
+   "max_kg": "inf",
+   "how_obtained": "100% Nectar Den/Living Garden/Toxic Grove Bestiary | 12,500,000C$ | Level 1000 (Living Garden)",
+   "currently_obtainable": true,
+   "macro_notes": "At minigame start the BAR BREAKS IN HALF revealing a GREEN BAR in the middle that starts at -0.1 Control and expands to 0.3; keep fish inside the GREEN part. If the fish touches the BROWN sides = -20% progress instantly. Fish stops moving after 70% during perfect catch. Bar colour/shape differs from normal white bar.",
+   "macro_tags": [
+    "bar_color_change",
+    "control_changes"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Verdant_Oath",
+   "passive": "20% chance to grant +60% Progress at the start of minigame; +35% Progress Speed; +15% Forced Progress Speed; 40% chance for Blossomed; During a Perfect Catch: * 100% chance for Verdant; Stops fish movement after 70% Progress.; Does not prevent slashes from occuring.; At the start of the minigame, the bar breaks in..."
+  },
+  {
+   "name": "Verdant Shear Rod",
+   "lure_speed": 70,
+   "luck": 75,
+   "control": 0.1,
+   "resilience": 20,
+   "max_kg": 2000,
+   "how_obtained": "75% Bestiary | 50,000C$ (Lost Jungle)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Verdant_Shear_Rod",
+   "passive": "Upon hooking a fish, 20% chance to grow a tree for 1 minute. Fishing around the tree grants:; 33% chance for Mother Nature; 33% chance for Green Leaf; 33% chance for Brown Wood"
+  },
+  {
+   "name": "View Smasher",
+   "lure_speed": 60,
+   "luck": 230,
+   "control": 0.25,
+   "resilience": 25,
+   "max_kg": "inf",
+   "how_obtained": "Awarded to Official Content Creators who promoted the Cursed Seas update (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Minigame passives (no control change needed): Grants +30% Progress at the start of the minigame.",
+   "macro_tags": [
+    "passive_progress"
+   ],
+   "wiki": "https://fischipedia.org/wiki/View_Smasher",
+   "passive": "Grants +30% Progress at the start of the minigame."
+  },
+  {
+   "name": "Vinefang Rod",
+   "lure_speed": 80,
+   "luck": 117,
+   "control": -0.11,
+   "resilience": -16,
+   "max_kg": 25000,
+   "how_obtained": "Jungle Adventurer (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Multi-hit slashes; +50% PS.",
+   "macro_tags": [
+    "slash"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Vinefang_Rod",
+   "passive": "+50% Progress Speed; After 2 perfect catches, the next catch will summon a green Megalodon to catch a higher-rarity fish, boosting its weight by 15-20%; Every 1 second, 15% chance to unleash 3-5 Slash (0.3s interval) each granting 1% Progress and stunning the fish for 1 second"
+  },
+  {
+   "name": "Vineweaver Rod",
+   "lure_speed": 80,
+   "luck": 117,
+   "control": 0.1,
+   "resilience": 40,
+   "max_kg": 50000,
+   "how_obtained": "Crafting | 150,000C$ | Level 70 (Lost Jungle)",
+   "currently_obtainable": true,
+   "macro_notes": "Freezes fish after 70% progress.",
+   "macro_tags": [
+    "fish_freeze"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Vineweaver_Rod",
+   "passive": "30% chance for Vined; 15% chance for Shrouded; +10% Forced Progress Speed; +10% Progress Speed; Freezes fish after reaching 70% Progress."
+  },
+  {
+   "name": "Volcanic Rod",
+   "lure_speed": 70,
+   "luck": 130,
+   "control": 0.1,
+   "resilience": 15,
+   "max_kg": 100000,
+   "how_obtained": "Purchasing | 150,000C$ (Volcanic Vents)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Volcanic_Rod",
+   "passive": "30% chance for Ashen Fortune"
+  },
+  {
+   "name": "Voyager Rod",
+   "lure_speed": 70,
+   "luck": 160,
+   "control": 0.08,
+   "resilience": 20,
+   "max_kg": 300000,
+   "how_obtained": "Crafting | Level 80 (Ancient Archives)",
+   "currently_obtainable": true,
+   "macro_notes": "+25% progress over 3s at start.",
+   "macro_tags": [
+    "passive_progress"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Voyager_Rod",
+   "passive": "40% chance for Fossilized; Grants +25% Progress over 3 seconds at the start of the minigame."
+  },
+  {
+   "name": "Webweaver Rod",
+   "lure_speed": 125,
+   "luck": 250,
+   "control": 0.03,
+   "resilience": 10,
+   "max_kg": "inf",
+   "how_obtained": "Webby Winston | 1,000 Treats (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Chance equal to CAST POWER to apply Venom at start (slows fish 40%/level). Aim for perfect casts.",
+   "macro_tags": [
+    "cast_power_scaling"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Webweaver_Rod",
+   "passive": "25% chance for Webbed; Chance equivalent to Cast Power to inflict Venom on the fish at the start of the minigame.; Increases True Progress Speed by +5% and slows Fish Movement Speed by 40% per level.; Every 3 seconds, Venom level increases by 1, up to a max level of 5.; Spiders grant the player a random Webbed fish..."
+  },
+  {
+   "name": "Wicked Fang Rod",
+   "lure_speed": 95,
+   "luck": 140,
+   "control": 0.0,
+   "resilience": 15,
+   "max_kg": "inf",
+   "how_obtained": "Purchasing | 400,000C$ | Level 300 (Crimson Cavern)",
+   "currently_obtainable": true,
+   "macro_notes": "Movement slashes 25% for +10%.",
+   "macro_tags": [
+    "slash"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Wicked_Fang_Rod",
+   "passive": "30% chance for Solarblaze; 25% chance per fish movement to slash for +10% progress, stunning the fish for 0.35 seconds; +20% Progress Speed"
+  },
+  {
+   "name": "Wildflower Rod",
+   "lure_speed": 70,
+   "luck": 75,
+   "control": 0.17,
+   "resilience": 17,
+   "max_kg": 700,
+   "how_obtained": "Purchasing | 40,000C$ (Terrapin Island)",
+   "currently_obtainable": true,
+   "macro_notes": "",
+   "macro_tags": [],
+   "wiki": "https://fischipedia.org/wiki/Wildflower_Rod",
+   "passive": "50% chance for Mother Nature"
+  },
+  {
+   "name": "Wind Elemental",
+   "lure_speed": 555,
+   "luck": 255,
+   "control": 0.055,
+   "resilience": 55,
+   "max_kg": "inf",
+   "how_obtained": "Wind Master | Level 800 (Glacial Grotto)",
+   "currently_obtainable": true,
+   "macro_notes": "+30% start progress.",
+   "macro_tags": [
+    "passive_progress"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Wind_Elemental",
+   "passive": "30% chance for Breezed; Grants +30% progress at the start of the minigame; During Windy: * +50% Progress Speed * +20% chance for Breezed; +45% Luck"
+  },
+  {
+   "name": "Wingkeeper",
+   "lure_speed": 111,
+   "luck": 222,
+   "control": 0.11,
+   "resilience": 33,
+   "max_kg": "inf",
+   "how_obtained": "Seraphel (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Day: -0.1 Control, +141% PS, bar moves FASTER toward the fish and SLOWER away (assisted steering).",
+   "macro_tags": [
+    "bar_speed_changes",
+    "control_changes"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Wingkeeper",
+   "passive": "+66% Progress Speed; During Day:; +141% Progress Speed; +15% Forced Progress Speed; 2x Luck; +10% chance for Shiny; 35% chance for Sanctified; -0.1 Control; Faster Control Bar Movement Speed when moving towards the fish; Slower Control Bar Movement Speed when moving away from the fish; During Night:; -20% Progress..."
+  },
+  {
+   "name": "Wingripper",
+   "lure_speed": 222,
+   "luck": 222,
+   "control": 0.22,
+   "resilience": 22,
+   "max_kg": "inf",
+   "how_obtained": "Goth | Level 1000 (Limited)",
+   "currently_obtainable": false,
+   "macro_notes": "Night: sets base Control to -0.2, +178% PS, bar moves faster toward fish / slower away.",
+   "macro_tags": [
+    "bar_speed_changes",
+    "control_changes"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Wingripper",
+   "passive": "During Day: * +22% Progress Speed * 40% chance for Diurnal; During Night: * +178% Progress Speed * +22% Forced Progress Speed * 40% chance for Nocturnal * Sets Base Control to -0.2 * Faster Control Bar Movement Speed when moving towards the fish * Slower Control Bar Movement Speed when moving away from the fish"
+  },
+  {
+   "name": "Wisdom Rod",
+   "lure_speed": 55,
+   "luck": 130,
+   "control": -0.02,
+   "resilience": 40,
+   "max_kg": 2000,
+   "how_obtained": "Crafting | Level 50 (Ancient Archives)",
+   "currently_obtainable": true,
+   "macro_notes": "Perfect catch streak: +1.5% PS and +2 Resilience per level (max 16); missing perfect loses 2 levels.",
+   "macro_tags": [
+    "perfect_catch_bonus"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Wisdom_Rod",
+   "passive": "Every perfect catch grants a level of Wisdom, with each level granting the following:; +0.05x XP from fish; +1.5% Progress Speed; +2 Resilience; Every time a perfect catch is missed, the player loses 2 levels of Wisdom."
+  },
+  {
+   "name": "Xorcist",
+   "lure_speed": 75,
+   "luck": 200,
+   "control": 0.08,
+   "resilience": 25,
+   "max_kg": "inf",
+   "how_obtained": "Ken Carson (Underground Music Venue) [not currently obtainable]",
+   "currently_obtainable": false,
+   "macro_notes": "Static Bar above the minigame fills; pressing RIGHT-CLICK (rclick/LT/Square) consumes 25% static for +8% progress and +25% PS. At 100% bites (+40%).",
+   "macro_tags": [
+    "special_action_key"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Xorcist",
+   "passive": "xorcist; 25% chance for xperimental; A Static Bar is present above the minigame.; Grants +2.5% Static every second, up to 100%.; Changes in fish movement grant +2% Static.; Up to 50% Static can be transferred between catches.; Pressing rclick, xb-lt, ps-s causes 25% Static to be consumed:; +25% Progress Speed,..."
+  },
+  {
+   "name": "Zeus Rod",
+   "lure_speed": 85,
+   "luck": 110,
+   "control": 0.13,
+   "resilience": 20,
+   "max_kg": 250000,
+   "how_obtained": "Purchasing | 500,000C$ | Level 250 (Atlantis)",
+   "currently_obtainable": true,
+   "macro_notes": "Mastery adds periodic slashes.",
+   "macro_tags": [
+    "slash"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Zeus_Rod",
+   "passive": "Each catch has a 20% chance to summon a thunderstorm, which grants the following effects when fished inside of:; +175% Luck; 90% chance for Electric Shock; 10% chance for Charred"
+  },
+  {
+   "name": "Zeus's Thundermaul",
+   "lure_speed": 85,
+   "luck": 200,
+   "control": 0.08,
+   "resilience": 35,
+   "max_kg": "inf",
+   "how_obtained": "100% Bestiary | 18,750,000C$ | Level 600 (Zeus's Thunder of Chaos)",
+   "currently_obtainable": true,
+   "macro_notes": "+15% start progress, +50% after a PERFECT CAST. Lightning +2-4% every 3s. Electrified state gives guaranteed perfect casts.",
+   "macro_tags": [
+    "perfect_cast_bonus",
+    "passive_progress"
+   ],
+   "wiki": "https://fischipedia.org/wiki/Zeus%27s_Thundermaul",
+   "passive": "10% chance for Zeus's Storm; Outside of Rain and Stormy: * Every 3 seconds lightning strikes, granting +2% Progress.; During Rain or Stormy: * Every 3 seconds lightning strikes, granting +4% Progress. * +20% chance for Zeus's Storm; Grants +15% Progress at the start of the minigame.; After a Perfect Cast, grants..."
+  }
+ ]
+}

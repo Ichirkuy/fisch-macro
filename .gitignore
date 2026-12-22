@@ -8,7 +8,7 @@ diagnostics/
 goal_screenshots/
 calibration_shot.png
 
-# Build output (the app itself is attached to the Releases page)
+# Build output (the app itself is on the 'download' branch)
 FischMacro.exe
 FischMacro_files.zip
 build/

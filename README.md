@@ -13,7 +13,7 @@ A Windows desktop app that fishes for you in the Roblox game **Fisch**: it casts
 
 ## Use it
 
-1. Download `FischMacro.exe` from the **Releases** page and open it. Nothing to install.
+1. **[Download FischMacro.exe](https://github.com/Ichirkuy/fisch-macro/raw/download/FischMacro.exe)** (33 MB) and open it. Nothing to install.
 2. In Fisch, stand facing the water with your rod in hotbar slot 1.
 3. Press **F8** to start, and **F8** again to stop.
 
